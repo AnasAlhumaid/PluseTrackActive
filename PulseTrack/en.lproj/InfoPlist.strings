@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "PulseTrack";
+"NSHealthShareUsageDescription" = "PulseTrack reads Activity summaries, workouts, exercise time, steps, distance, resting heart rate, HRV, and sleep on your device for readiness, trends, and offline insights.";
+"NSHealthUpdateUsageDescription" = "PulseTrack does not write health data to Apple Health. This description is required for read-only HealthKit access used to calculate your on-device readiness score and activity charts.";

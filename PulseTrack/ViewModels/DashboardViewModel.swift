@@ -1,0 +1,134 @@
+//
+//  DashboardViewModel.swift
+//  PulseTrack
+//
+
+import Combine
+import Foundation
+
+@MainActor
+final class DashboardViewModel: ObservableObject {
+    @Published private(set) var authorizationDenied = false
+    @Published private(set) var isLoading = true
+    @Published private(set) var errorMessage: String?
+    @Published private(set) var loadWarning: String?
+    @Published private(set) var readinessScore: Int = 0
+    @Published private(set) var readinessHeadline: String = "—"
+    @Published private(set) var readinessDetail: String = ""
+    @Published private(set) var readinessFactors: [ReadinessFactor] = []
+    @Published private(set) var usesIPhoneExperience = false
+    @Published private(set) var sleepRecoveryNote: String?
+    @Published private(set) var dailyStepGoal: Int = StepGoalStore.dailyGoal
+    @Published private(set) var rings: RingProgress?
+    @Published private(set) var weeklyExercise: [DailyExerciseMinutes] = []
+    @Published private(set) var workoutsLast7: Int = 0
+    @Published private(set) var todaySteps: Int = 0
+    @Published private(set) var weeklySteps: [DailyStepCount] = []
+    @Published private(set) var weeklyRestingHR: [DailyRestingHR] = []
+    @Published private(set) var weeklyHRV: [DailyHRV] = []
+    @Published private(set) var stepDataOrigin: StepDataOrigin = .iPhoneLedOnly
+    @Published private(set) var heartRateAvailability: HeartRateDataAvailability = .none
+    @Published private(set) var analytics: DashboardAnalytics = .empty
+    @Published private(set) var isRefreshing = false
+    @Published private(set) var lastUpdatedAt: Date?
+
+    private let activityService: ActivityDataServicing
+    private var hasLoadedOnce = false
+
+    var stepGoalProgress: Double {
+        guard dailyStepGoal > 0 else { return 0 }
+        return min(Double(todaySteps) / Double(dailyStepGoal), 1.0)
+    }
+
+    var stepsRemaining: Int {
+        max(dailyStepGoal - todaySteps, 0)
+    }
+
+    /// Rings with real progress from Health (often empty on iPhone-only setups).
+    var hasMeaningfulRingData: Bool {
+        guard let rings else { return false }
+        let hasGoals = rings.activeEnergyGoalKcal > 0
+            || rings.exerciseGoalMinutes > 0
+            || rings.standGoalHours > 0
+        guard hasGoals else { return false }
+        return rings.move > 0.01 || rings.exercise > 0.01 || rings.stand > 0.01
+    }
+
+    init(activityService: ActivityDataServicing) {
+        self.activityService = activityService
+        lastUpdatedAt = WidgetDataStore.lastUpdatedAt
+    }
+
+    func load(showLoadingUI: Bool = true) async {
+        isRefreshing = true
+        if showLoadingUI || !hasLoadedOnce {
+            isLoading = true
+        }
+        errorMessage = nil
+        authorizationDenied = false
+        loadWarning = nil
+        defer {
+            isLoading = false
+            isRefreshing = false
+            hasLoadedOnce = true
+        }
+
+        guard activityService.isHealthDataAvailable else {
+            errorMessage = L10n.string("error.health_unavailable")
+            return
+        }
+
+        do {
+            try await activityService.requestAuthorization()
+        } catch {
+            authorizationDenied = true
+            errorMessage = error.localizedDescription
+            return
+        }
+
+        Task {
+            await ActivitySyncCoordinator.shared.startHealthKitObservers()
+        }
+
+        dailyStepGoal = StepGoalStore.dailyGoal
+
+        guard let output = await ActivityRefreshPipeline.refresh(using: activityService) else { return }
+        apply(output)
+    }
+
+    func refreshIfStale() async {
+        await ActivitySyncCoordinator.shared.requestRefresh(force: false)
+    }
+
+    func setDailyStepGoal(_ goal: Int) {
+        StepGoalStore.dailyGoal = goal
+        dailyStepGoal = StepGoalStore.dailyGoal
+        Task { await load(showLoadingUI: false) }
+    }
+
+    func apply(_ output: ActivityRefreshOutput) {
+        rings = output.rings
+        weeklyExercise = output.weeklyExercise
+        workoutsLast7 = output.workoutsLast7
+        weeklySteps = output.weeklySteps
+        weeklyRestingHR = output.weeklyRestingHR
+        weeklyHRV = output.weeklyHRV
+        stepDataOrigin = output.stepDataOrigin
+        heartRateAvailability = output.heartRateAvailability
+        todaySteps = output.todaySteps
+        analytics = output.analytics
+        loadWarning = output.loadWarning
+        dailyStepGoal = StepGoalStore.dailyGoal
+        applyReadiness(output.readiness)
+        lastUpdatedAt = WidgetDataStore.lastUpdatedAt ?? Date()
+    }
+
+    private func applyReadiness(_ result: ReadinessResult) {
+        readinessScore = result.score
+        readinessHeadline = result.headline
+        readinessDetail = result.detail
+        readinessFactors = result.factors
+        usesIPhoneExperience = result.usesIPhoneMode
+        sleepRecoveryNote = result.sleepRecoveryNote
+    }
+}

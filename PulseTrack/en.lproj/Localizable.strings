@@ -1,0 +1,257 @@
+/* Dashboard */
+"app.name" = "PulseTrack";
+"dashboard.refresh" = "Refresh";
+"dashboard.offline" = "On-device · offline";
+"dashboard.loading" = "Loading Health data…";
+"dashboard.health_access_needed" = "Health access needed";
+"dashboard.health_settings_hint" = "Enable Activity, Exercise, Steps, Resting HR, HRV, Sleep, and Distance in Settings ▸ Privacy ▸ Health ▸ PulseTrack.";
+"dashboard.try_again" = "Try again";
+"dashboard.ready" = "READY";
+"dashboard.workouts_7d" = "%d workouts · 7d";
+"ring.move" = "MOVE";
+"ring.ex" = "EX";
+"ring.stand" = "STD";
+"dashboard.steps_today" = "Steps today";
+"dashboard.km_walked" = "%.1f km walked";
+"source.apple_watch" = "Apple Watch";
+"source.iphone" = "iPhone";
+"source.enhanced" = "Enhanced";
+"source.motion_only" = "Motion only";
+"dashboard.insights" = "Insights";
+"dashboard.weekly_load" = "Weekly load";
+"dashboard.ring_forecast" = "Ring forecast";
+"dashboard.ring_forecast_subtitle" = "Move · Ex %d%%";
+"dashboard.need_ring_data" = "Need ring data";
+"dashboard.sleep" = "Sleep";
+"dashboard.no_sleep" = "No sleep logged";
+"dashboard.streaks" = "Streaks";
+"dashboard.streaks_subtitle" = "≥%d steps · %d workouts";
+"baseline.steps" = "Steps";
+"baseline.ex_min" = "Ex min";
+"baseline.rhr" = "RHR";
+"dashboard.workouts_7d_title" = "Workouts · 7d";
+"highlight.best_steps" = "Best steps";
+"highlight.lowest_rhr" = "Lowest RHR";
+"dashboard.trends_7d" = "Trends · 7d";
+"trend.picker" = "Trend";
+"trend.steps" = "Steps";
+"trend.exercise" = "Exercise";
+"trend.hr" = "HR";
+"trend.hrv" = "HRV";
+"trend.no_steps" = "No step data";
+"trend.no_exercise" = "No exercise minutes";
+"trend.no_hr" = "No resting HR";
+"trend.no_hrv" = "No HRV data";
+"footer.widget_hint" = "All analysis on-device. Add the widget for readiness at a glance.";
+"footer.disclaimer" = "PulseTrack is for general fitness and wellness only. Readiness scores and insights are estimates, not medical advice. Consult a clinician for health decisions.";
+
+/* Sync status */
+"sync.syncing" = "Syncing…";
+"sync.just_now" = "Updated just now";
+"sync.updated_ago" = "Updated %@";
+"sync.not_yet" = "Not synced yet";
+"sync.widget_stale" = "Open app to sync";
+
+/* Metric explain sheets */
+"explain.done" = "Done";
+"explain.tap_hint" = "Double tap for an explanation";
+
+/* Heart rate availability */
+"heartRate.banner.unreliable" = "Resting heart rate and HRV need Apple Watch for accurate readings. We hid older Health data because iPhone alone doesn't measure these continuously.";
+"heartRate.trend.unavailable" = "Resting heart rate isn't shown without Apple Watch — saved Health readings may not be accurate on iPhone only.";
+"heartRate.trend.needs_watch" = "Resting heart rate appears when Apple Watch or a compatible heart sensor syncs to Health.";
+
+/* About */
+"about.title" = "About PulseTrack";
+"about.tagline" = "Your on-device fitness dashboard";
+"about.version" = "Version %@ (%@)";
+"about.what.title" = "What is PulseTrack?";
+"about.what.body" = "PulseTrack reads your Activity, steps, sleep, and workouts from Apple Health and turns them into a simple readiness score, trends, and insights — all on your iPhone.";
+"about.how.title" = "How it works";
+"about.how.body" = "Grant access to Apple Health once. PulseTrack analyzes everything on your device. Nothing is uploaded to the cloud and the app works offline after data is loaded.";
+"about.readiness.title" = "Readiness score";
+"about.readiness.body" = "A daily estimate (not medical advice) based on your activity rings, steps, workouts, and recovery signals. Use it to gauge training load and recovery — not to diagnose health conditions.";
+"about.load.title" = "Training load (Weekly load)";
+"about.load.body" = "Shows how much you moved and trained over the last 7 days. The score blends your step total and exercise minutes into one number from 0 to 100, with a short label below it on the dashboard.";
+"about.load.high" = "Score 80–100. Very active week — lots of steps and/or exercise. Great for building fitness; add rest if you feel run down.";
+"about.load.moderate" = "Score 55–79. Steady training week — a balanced amount of daily movement and workouts.";
+"about.load.light" = "Score 35–54. Lighter week — fewer steps or shorter workouts than usual.";
+"about.load.recovery" = "Score below 35. Recovery-focused week — low movement. Useful after hard blocks or when resting.";
+"about.load.formula" = "Calculated on-device from your last 7 days: steps (about 70,000/week ≈ full) and exercise minutes (about 150 min/week ≈ full), weighted 55% steps / 45% exercise.";
+"about.baselines.title" = "Your baselines";
+"about.baselines.body" = "Your personal averages from the last 7 days — typical steps, exercise minutes, and (with Apple Watch) resting heart rate and HRV. Compare today against these to spot when you're above or below your normal.";
+"about.iphone.title" = "Using PulseTrack on iPhone";
+"about.iphone.body" = "Without Apple Watch, PulseTrack focuses on what your iPhone tracks best: daily steps, sleep, and weekly training load. You get a step goal ring, sleep recovery guidance, and a breakdown of what's driving your readiness score.";
+"about.watch.title" = "Apple Watch";
+"about.watch.body" = "Steps work with iPhone motion or Apple Watch. Resting heart rate and HRV need Apple Watch (or a compatible sensor) for accurate readings.";
+"about.privacy.title" = "Privacy";
+"about.privacy.body" = "Your health data stays on your device. PulseTrack does not collect, sell, or transmit your personal information.";
+"about.disclaimer.title" = "Disclaimer";
+"about.disclaimer.body" = "PulseTrack is for general fitness and wellness only. Always consult a qualified health professional for medical decisions.";
+
+/* Readiness */
+"readiness.prime" = "Prime output window";
+"readiness.solid" = "Solid training mode";
+"readiness.balanced" = "Balanced — pace yourself";
+"readiness.recovery" = "Recovery priority";
+"readiness.resting_hr" = "Resting HR %.0f bpm";
+"readiness.hrv" = "HRV %.0f ms";
+"readiness.steps_today" = "Steps today %@.";
+"readiness.fallback_detail" = "Based on your Activity rings, steps, and recent trends on this iPhone.";
+"readiness.iphone_detail" = "Based on steps, sleep, and weekly load on this iPhone.";
+
+/* iPhone experience */
+"iphone.factors.title" = "What's driving your score";
+"iphone.steps.label" = "STEPS";
+"iphone.step_goal.title" = "Daily step goal";
+"iphone.step_goal.current" = "Goal %d";
+"iphone.step_goal.option" = "%d steps";
+"iphone.step_goal.remaining" = "%d steps to go";
+"iphone.step_goal.reached" = "Goal reached today!";
+"iphone.step_goal.progress_pct" = "%d%% of goal";
+"iphone.sleep.title" = "Sleep recovery";
+"iphone.sleep.footer" = "Without Apple Watch, sleep is your main recovery signal.";
+"iphone.sleep.no_data" = "No sleep logged last night. Turn on Sleep in the Health app for better readiness.";
+"iphone.sleep.guidance.good" = "%.1f hours — well rested. Good day for moderate training.";
+"iphone.sleep.guidance.ok" = "%.1f hours — adequate rest. Listen to your body today.";
+"iphone.sleep.guidance.low" = "%.1f hours — below optimal. Consider a lighter day.";
+"iphone.sleep.guidance.poor" = "%.1f hours — very short sleep. Prioritize rest today.";
+"iphone.recovery.sleep_ok" = "Sleep %.1f h supports recovery today.";
+"iphone.factor.no_sleep" = "No sleep data";
+"iphone.factor.sleep_good" = "Solid sleep · %.1f h";
+"iphone.factor.sleep_ok" = "Adequate sleep · %.1f h";
+"iphone.factor.sleep_short" = "Short sleep · %.1f h";
+"iphone.factor.steps_goal_met" = "Step goal reached";
+"iphone.factor.steps_on_track" = "Steps on track";
+"iphone.factor.steps_building" = "Building steps";
+"iphone.factor.steps_low" = "Low movement today";
+"iphone.factor.steps_above_avg" = "%d%% above your avg";
+"iphone.factor.steps_below_avg" = "%d%% below your avg";
+"iphone.factor.load_high" = "High volume week";
+"iphone.factor.load_steady" = "Steady training week";
+"iphone.factor.load_light" = "Light week";
+"iphone.factor.load_recovery" = "Recovery week";
+"iphone.factor.workouts_active" = "%d workouts this week";
+"iphone.factor.workouts_some" = "%d workout(s) this week";
+"iphone.factor.activity_progress" = "Good ring progress";
+"iphone.rings.title" = "Activity rings need Apple Watch";
+"iphone.rings.body" = "Your iPhone tracks steps and distance well. Move, Exercise, and Stand rings — plus heart recovery — fill in when you wear Apple Watch.";
+"iphone.source.detail" = "Steps & distance from iPhone motion";
+"iphone.sleep.grid_hint" = "Log sleep in Health for recovery insights";
+"dashboard.rings_unavailable.title" = "No ring progress yet";
+"dashboard.rings_unavailable.body" = "Open the Fitness app or wear Apple Watch to start filling your Activity rings.";
+
+/* Weekly load */
+"load.high" = "High volume week";
+"load.moderate" = "Moderate load";
+"load.light" = "Light week";
+"load.recovery" = "Recovery week";
+
+/* Recovery & insights */
+"recovery.short_sleep" = "Short sleep — consider lighter effort today.";
+"recovery.demanding" = "Yesterday was demanding and resting HR is elevated — balance training with recovery.";
+"recovery.stable" = "Recovery signals look stable (HR %.0f · HRV %.0f ms).";
+"insight.steps_vs_week" = "Steps %@%.0f%% vs earlier this week.";
+"insight.steps_up" = "up ";
+"insight.steps_down" = "down ";
+"insight.today_vs_avg" = "Today vs your saved average: %@%d%% steps.";
+"insight.workouts" = "%d workouts logged in the last 7 days.";
+"insight.sleep" = "Sleep %.1f h — %@";
+"insight.distance" = "Walking + running distance today: %.1f km.";
+"insight.hr_steady" = "Resting HR held steady this week.";
+
+/* Sleep quality */
+"sleep.solid" = "Solid rest for recovery";
+"sleep.adequate" = "Adequate rest";
+"sleep.below_optimal" = "Below optimal — go easy";
+"sleep.very_short" = "Very short — prioritize recovery";
+
+/* Workout types */
+"workout.run" = "Run";
+"workout.walk" = "Walk";
+"workout.cycle" = "Cycle";
+"workout.swim" = "Swim";
+"workout.yoga" = "Yoga";
+"workout.strength" = "Strength";
+"workout.hiit" = "HIIT";
+"workout.other" = "Other";
+
+/* Errors & warnings */
+"error.health_unavailable" = "Health data is not available on this device.";
+"error.health_denied" = "Health access was not granted.";
+"category.activity_rings" = "Activity rings";
+"category.exercise_history" = "Exercise history";
+"category.recovery" = "Recovery (HR / HRV)";
+"category.workouts" = "Workouts";
+"category.step_history" = "Step history";
+"category.resting_hr_history" = "Resting HR history";
+"category.hrv_history" = "HRV history";
+"category.sleep" = "Sleep";
+"category.workout_types" = "Workout types";
+"category.distance" = "Distance";
+"warning.partial_load" = "Some data couldn’t load: %@. Open Settings ▸ Privacy ▸ Health ▸ PulseTrack and enable all categories, then refresh.";
+
+/* Widget */
+"widget.display_name" = "PulseTrack";
+"widget.description" = "Your readiness score and ring progress at a glance. Long-press to customize what appears.";
+"widget.readiness" = "READINESS";
+"widget.open_app" = "Open PulseTrack";
+"widget.ring.move" = "Move";
+"widget.ring.ex" = "Ex";
+"widget.ring.stand" = "Stand";
+"widget.config.description" = "Choose what to show on your widget.";
+"widget.config.show_readiness" = "Readiness score";
+"widget.config.show_headline" = "Readiness headline";
+"widget.config.show_rings" = "Activity rings";
+"widget.config.show_sleep" = "Sleep tracker";
+"widget.config.show_sleep_desc" = "Last night's sleep hours and recovery note from Health.";
+"widget.config.show_steps" = "Steps today";
+"widget.config.show_steps_desc" = "Today's step count from iPhone and Apple Watch.";
+"widget.config.show_resting_hr" = "Resting heart rate";
+"widget.config.show_resting_hr_desc" = "Your latest resting heart rate from Health.";
+"widget.config.show_hrv" = "HRV";
+"widget.config.show_hrv_desc" = "Heart rate variability (recovery signal).";
+"widget.config.show_workouts" = "Workouts (7 days)";
+"widget.config.show_workouts_desc" = "How many workouts you logged this week.";
+"widget.config.show_distance" = "Distance today";
+"widget.config.show_distance_desc" = "Walking and running distance in km.";
+"widget.config.show_exercise" = "Exercise minutes";
+"widget.config.show_exercise_desc" = "Today's exercise minutes from your Activity ring.";
+"widget.config.show_ring_labels" = "Ring labels & descriptions";
+"widget.config.show_ring_labels_desc" = "Shows Move, Exercise, and Stand names plus what each circle means.";
+"widget.config.empty_hint" = "Edit this widget and turn on at least one option.";
+"widget.sleep.title" = "Sleep";
+"widget.sleep.value" = "%.1f h · %@";
+"widget.sleep.short" = "%.1f h";
+"widget.steps.title" = "Steps today";
+"widget.rhr.title" = "Resting HR";
+"widget.rhr.value" = "%.0f bpm";
+"widget.hrv.title" = "HRV";
+"widget.hrv.value" = "%.0f ms";
+"widget.workouts.title" = "Workouts";
+"widget.workouts.value" = "%d · 7d";
+"widget.distance.title" = "Distance";
+"widget.distance.value" = "%.1f km";
+"widget.exercise.title" = "Exercise";
+"widget.exercise.value" = "%d min";
+"widget.ring.move_desc" = "Move goal";
+"widget.ring.ex_desc" = "Exercise min";
+"widget.ring.stand_desc" = "Stand hours";
+"dashboard.no_sleep" = "No sleep logged";
+
+/* Widget preview */
+"preview.title" = "Widget Preview";
+"preview.small" = "Small widget";
+"preview.medium" = "Medium widget";
+"preview.hint" = "On the Home Screen: long-press the widget → Edit Widget, and use the same options.";
+"preview.size_note" = "Text and spacing shrink automatically when you enable many items, so each widget size stays readable.";
+"preview.overflow.title" = "Some content may be clipped";
+"preview.overflow.message" = "%.0f pt over the %@ widget frame.";
+"preview.overflow.tight" = "%@ layout is tight and may clip on some devices.";
+"preview.overflow.suggest_medium" = "Use the medium widget for more items";
+"preview.overflow.suggest_labels" = "Turn off ring descriptions";
+"preview.overflow.suggest_headline" = "Hide the readiness headline";
+"preview.overflow.suggest_fewer" = "Show fewer metrics at once";
+"preview.fit.ok" = "Fits";
+"preview.fit.tight" = "Tight";
+"preview.fit.clip" = "Clips";

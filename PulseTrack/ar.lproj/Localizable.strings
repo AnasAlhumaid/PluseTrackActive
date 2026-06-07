@@ -1,0 +1,256 @@
+/* Dashboard */
+"app.name" = "PulseTrack";
+"dashboard.refresh" = "تحديث";
+"dashboard.offline" = "على جهازك · بدون إنترنت";
+"dashboard.loading" = "نجلب بياناتك من تطبيق الصحة…";
+"dashboard.health_access_needed" = "فعّل صلاحية تطبيق الصحة";
+"dashboard.health_settings_hint" = "من الإعدادات ← الخصوصية ← الصحة ← PulseTrack، اسمح بالنشاط والتمارين والخطوات ونبض الراحة وتقلب النبض والنوم والمسافة.";
+"dashboard.try_again" = "حاول مرة أخرى";
+"dashboard.ready" = "جاهز";
+"dashboard.workouts_7d" = "%d تمرين · آخر 7 أيام";
+"ring.move" = "حركة";
+"ring.ex" = "تمرين";
+"ring.stand" = "وقوف";
+"dashboard.steps_today" = "خطوات اليوم";
+"dashboard.km_walked" = "مشيت %.1f كم";
+"source.apple_watch" = "Apple Watch";
+"source.iphone" = "iPhone";
+"source.enhanced" = "بيانات أدق";
+"source.motion_only" = "من حركة الجوال";
+"dashboard.insights" = "تحليلات";
+"dashboard.weekly_load" = "نشاطك هذا الأسبوع";
+"dashboard.ring_forecast" = "توقع إغلاق الحلقات";
+"dashboard.ring_forecast_subtitle" = "حركة · تمرين %d%%";
+"dashboard.need_ring_data" = "لا توجد بيانات للحلقات بعد";
+"dashboard.sleep" = "النوم";
+"dashboard.no_sleep" = "لا يوجد نوم مسجّل";
+"dashboard.streaks" = "استمرارية";
+"dashboard.streaks_subtitle" = "≥%d خطوة · %d تمرين";
+"baseline.steps" = "خطوات";
+"baseline.ex_min" = "دقائق تمرين";
+"baseline.rhr" = "نبض الراحة";
+"dashboard.workouts_7d_title" = "تمارين · 7 أيام";
+"highlight.best_steps" = "أكثر يوم خطوات";
+"highlight.lowest_rhr" = "أقل نبض راحة";
+"dashboard.trends_7d" = "آخر 7 أيام";
+"trend.picker" = "اعرض";
+"trend.steps" = "الخطوات";
+"trend.exercise" = "التمارين";
+"trend.hr" = "نبض الراحة";
+"trend.hrv" = "تقلب النبض";
+"trend.no_steps" = "لا توجد بيانات خطوات";
+"trend.no_exercise" = "لا توجد دقائق تمرين";
+"trend.no_hr" = "لا توجد بيانات نبض الراحة";
+"trend.no_hrv" = "لا توجد بيانات تقلب النبض";
+"footer.widget_hint" = "كل شيء يُحسب على جهازك. أضف الودجت لمتابعة جاهزيتك بسرعة.";
+"footer.disclaimer" = "PulseTrack يساعدك على متابعة لياقتك فقط. درجة الجاهزية والتحليلات تقديرية وليست تشخيصاً طبياً. استشر طبيبك عند الحاجة.";
+
+/* Sync status */
+"sync.syncing" = "جاري المزامنة…";
+"sync.just_now" = "تم التحديث الآن";
+"sync.updated_ago" = "آخر تحديث %@";
+"sync.not_yet" = "لم تتم المزامنة بعد";
+"sync.widget_stale" = "افتح التطبيق للمزامنة";
+
+/* Metric explain sheets */
+"explain.done" = "تم";
+"explain.tap_hint" = "انقر مرتين للشرح";
+
+/* Heart rate availability */
+"heartRate.banner.unreliable" = "نبض الراحة وتقلب النبض يحتاجان Apple Watch لقراءات دقيقة. أخفينا بيانات قديمة من تطبيق الصحة لأن iPhone وحده لا يقيسها باستمرار.";
+"heartRate.trend.unavailable" = "لا نعرض نبض الراحة بدون Apple Watch — القراءات القديمة في تطبيق الصحة قد لا تكون دقيقة.";
+"heartRate.trend.needs_watch" = "يظهر نبض الراحة عندما تزامن Apple Watch أو مستشعر نبض متوافق مع تطبيق الصحة.";
+
+/* About */
+"about.title" = "عن PulseTrack";
+"about.tagline" = "لوحة لياقتك على جهازك";
+"about.version" = "الإصدار %@ (%@)";
+"about.what.title" = "ما هو PulseTrack؟";
+"about.what.body" = "يقرأ PulseTrack نشاطك وخطواتك ونومك وتمارينك من تطبيق الصحة ويحوّلها إلى درجة جاهزية يومية واتجاهات وتحليلات — كل ذلك على iPhone.";
+"about.how.title" = "كيف يعمل";
+"about.how.body" = "اسمح بالوصول إلى تطبيق الصحة مرة واحدة. يحلل PulseTrack بياناتك على جهازك فقط. لا يُرفع شيء إلى السحابة ويعمل بدون إنترنت بعد تحميل البيانات.";
+"about.readiness.title" = "درجة الجاهزية";
+"about.readiness.body" = "تقدير يومي (وليس نصيحة طبية) يعتمد على حلقات النشاط والخطوات والتمارين ومؤشرات التعافي. استخدمه لفهم حملك التدريبي — وليس للتشخيص.";
+"about.load.title" = "الحمل التدريبي (نشاطك الأسبوعي)";
+"about.load.body" = "يعرض كم تحركت وتمرّنت خلال آخر 7 أيام. يدمج عدد خطواتك ودقائق التمرين في رقم واحد من 0 إلى 100، مع وصف قصير يظهر في لوحة التحكم.";
+"about.load.high" = "الدرجة 80–100. أسبوع نشط جداً — خطوات و/أو تمارين كثيرة. ممتاز لبناء اللياقة؛ أضف راحة إذا شعرت بالإرهاق.";
+"about.load.moderate" = "الدرجة 55–79. أسبوع تدريب متوازن — حركة يومية وتمارين بمستوى معتدل.";
+"about.load.light" = "الدرجة 35–54. أسبوع خفيف — خطوات أو تمارين أقل من المعتاد.";
+"about.load.recovery" = "أقل من 35. أسبوع تعافٍ — حركة قليلة. مناسب بعد فترة مجهود عالٍ أو للراحة.";
+"about.load.formula" = "يُحسب على جهازك من آخر 7 أيام: الخطوات (حوالي 70,000/أسبوع ≈ كامل) ودقائق التمرين (حوالي 150 د/أسبوع ≈ كامل)، بوزن 55% خطوات / 45% تمرين.";
+"about.baselines.title" = "متوسطك الشخصي";
+"about.baselines.body" = "متوسطاتك من آخر 7 أيام — خطواتك المعتادة ودقائق التمرين، ومع Apple Watch نبض الراحة وتقلب النبض. قارن يومك الحالي بها لمعرفة إن كنت فوق أو تحت معتادك.";
+"about.iphone.title" = "PulseTrack على iPhone";
+"about.iphone.body" = "بدون Apple Watch، يركّز PulseTrack على ما يقيسه iPhone بشكل أفضل: خطواتك اليومية، النوم، والحمل التدريبي الأسبوعي. سترى حلقة هدف الخطوات، إرشادات تعافٍ من النوم، وتفصيلاً لما يؤثر في درجة جاهزيتك.";
+"about.watch.title" = "Apple Watch";
+"about.watch.body" = "الخطوات تعمل من حركة iPhone أو Apple Watch. نبض الراحة وتقلب النبض يحتاجان Apple Watch (أو مستشعراً متوافقاً) لقراءات دقيقة.";
+"about.privacy.title" = "الخصوصية";
+"about.privacy.body" = "بياناتك الصحية تبقى على جهازك. PulseTrack لا يجمع ولا يبيع ولا يرسل معلوماتك الشخصية.";
+"about.disclaimer.title" = "تنبيه";
+"about.disclaimer.body" = "PulseTrack للياقة والعافية العامة فقط. استشر مختصاً صحياً دائماً لقراراتك الطبية.";
+
+/* Readiness */
+"readiness.prime" = "جاهز لأفضل أداء";
+"readiness.solid" = "يومك مناسب للتمرين";
+"readiness.balanced" = "وازِن بين الجهد والراحة";
+"readiness.recovery" = "ركّز على التعافي";
+"readiness.resting_hr" = "نبض الراحة %.0f";
+"readiness.hrv" = "تقلب النبض %.0f ms";
+"readiness.steps_today" = "خطوات اليوم %@.";
+"readiness.fallback_detail" = "محسوبة من حلقات النشاط وخطواتك وآخر بياناتك على هذا الجوال.";
+"readiness.iphone_detail" = "محسوبة من خطواتك ونومك وحملك الأسبوعي على iPhone.";
+
+/* iPhone experience */
+"iphone.factors.title" = "ما يؤثر في درجتك";
+"iphone.steps.label" = "خطوات";
+"iphone.step_goal.title" = "هدف الخطوات اليومي";
+"iphone.step_goal.current" = "الهدف %d";
+"iphone.step_goal.option" = "%d خطوة";
+"iphone.step_goal.remaining" = "باقٍ %d خطوة";
+"iphone.step_goal.reached" = "أنجزت الهدف اليوم!";
+"iphone.step_goal.progress_pct" = "%d%% من الهدف";
+"iphone.sleep.title" = "تعافٍ من النوم";
+"iphone.sleep.footer" = "بدون Apple Watch، النوم هو أهم إشارة تعافٍ لديك.";
+"iphone.sleep.no_data" = "لا يوجد نوم مسجّل الليلة الماضية. فعّل النوم في تطبيق الصحة لتحسين الجاهزية.";
+"iphone.sleep.guidance.good" = "%.1f ساعة — راحة جيدة. يوم مناسب لتمرين معتدل.";
+"iphone.sleep.guidance.ok" = "%.1f ساعة — راحة كافية. استمع لجسمك اليوم.";
+"iphone.sleep.guidance.low" = "%.1f ساعة — أقل من المُثلى. فكّر في يوم أخف.";
+"iphone.sleep.guidance.poor" = "%.1f ساعة — نوم قصير جداً. أولِّ الراحة اليوم.";
+"iphone.recovery.sleep_ok" = "نوم %.1f س يدعم تعافيك اليوم.";
+"iphone.factor.no_sleep" = "لا بيانات نوم";
+"iphone.factor.sleep_good" = "نوم جيد · %.1f س";
+"iphone.factor.sleep_ok" = "نوم كافٍ · %.1f س";
+"iphone.factor.sleep_short" = "نوم قصير · %.1f س";
+"iphone.factor.steps_goal_met" = "هدف الخطوات تحقّق";
+"iphone.factor.steps_on_track" = "خطواتك على المسار";
+"iphone.factor.steps_building" = "خطواتك تتزايد";
+"iphone.factor.steps_low" = "حركة قليلة اليوم";
+"iphone.factor.steps_above_avg" = "أعلى من متوسطك %d%%";
+"iphone.factor.steps_below_avg" = "أقل من متوسطك %d%%";
+"iphone.factor.load_high" = "أسبوع مجهود عالٍ";
+"iphone.factor.load_steady" = "أسبوع تدريب متوازن";
+"iphone.factor.load_light" = "أسبوع خفيف";
+"iphone.factor.load_recovery" = "أسبوع تعافٍ";
+"iphone.factor.workouts_active" = "%d تمارين هذا الأسبوع";
+"iphone.factor.workouts_some" = "%d تمرين هذا الأسبوع";
+"iphone.factor.activity_progress" = "تقدم جيد في الحلقات";
+"iphone.rings.title" = "حلقات النشاط تحتاج Apple Watch";
+"iphone.rings.body" = "iPhone يتابع خطواتك ومسافتك بدقة. حلقات الحركة والتمرين والوقوف — وتعافي القلب — تكتمل عند ارتداء Apple Watch.";
+"iphone.source.detail" = "الخطوات والمسافة من حركة iPhone";
+"iphone.sleep.grid_hint" = "سجّل نومك في تطبيق الصحة لمتابعة التعافي";
+"dashboard.rings_unavailable.title" = "لا تقدم في الحلقات بعد";
+"dashboard.rings_unavailable.body" = "افتح تطبيق اللياقة أو ارتدِ Apple Watch لملء حلقات النشاط.";
+
+/* Weekly load */
+"load.high" = "أسبوع نشط جداً";
+"load.moderate" = "نشاط متوسط";
+"load.light" = "أسبوع هادئ";
+"load.recovery" = "أسبوع تعافٍ";
+
+/* Recovery & insights */
+"recovery.short_sleep" = "نمت قليلاً — خفّف مجهودك اليوم.";
+"recovery.demanding" = "أمس كان ثقيلاً ونبض راحتك مرتفع — اعطِ جسمك فرصة يتعافى.";
+"recovery.stable" = "مؤشرات التعافي طبيعية (نبض %.0f · تقلب %.0f ms).";
+"insight.steps_vs_week" = "خطواتك %@%.0f%% عن بداية الأسبوع.";
+"insight.steps_up" = "أزيد ";
+"insight.steps_down" = "أقل ";
+"insight.today_vs_avg" = "اليوم عن متوسطك: %@%d%% في الخطوات.";
+"insight.workouts" = "%d تمرين خلال آخر 7 أيام.";
+"insight.sleep" = "نوم %.1f س — %@";
+"insight.distance" = "مشيت وجريت اليوم %.1f كم.";
+"insight.hr_steady" = "نبض الراحة ثابت هذا الأسبوع.";
+
+/* Sleep quality */
+"sleep.solid" = "نوم يساعدك على التعافي";
+"sleep.adequate" = "نوم مقبول";
+"sleep.below_optimal" = "أقل من الكافي — لا تبالغ اليوم";
+"sleep.very_short" = "نوم قليل — أولِ التعافي";
+
+/* Workout types */
+"workout.run" = "جري";
+"workout.walk" = "مشي";
+"workout.cycle" = "دراجة";
+"workout.swim" = "سباحة";
+"workout.yoga" = "يوغا";
+"workout.strength" = "رفع أثقال";
+"workout.hiit" = "HIIT";
+"workout.other" = "أخرى";
+
+/* Errors & warnings */
+"error.health_unavailable" = "تطبيق الصحة غير متاح على هذا الجهاز.";
+"error.health_denied" = "لم تسمح للتطبيق بالوصول إلى بيانات الصحة.";
+"category.activity_rings" = "حلقات النشاط";
+"category.exercise_history" = "سجل التمارين";
+"category.recovery" = "التعافي (نبض الراحة / تقلب النبض)";
+"category.workouts" = "التمارين";
+"category.step_history" = "سجل الخطوات";
+"category.resting_hr_history" = "سجل نبض الراحة";
+"category.hrv_history" = "سجل تقلب النبض";
+"category.sleep" = "النوم";
+"category.workout_types" = "أنواع التمارين";
+"category.distance" = "المسافة";
+"warning.partial_load" = "تعذّر جلب بعض البيانات: %@. من الإعدادات ← الخصوصية ← الصحة ← PulseTrack فعّل كل الأنواع ثم حدّث.";
+
+/* Widget */
+"widget.display_name" = "PulseTrack";
+"widget.description" = "شاهد جاهزيتك وحلقاتك بلمحة. اضغط مطولاً على الودجت لتخصيص ما يظهر.";
+"widget.readiness" = "الجاهزية";
+"widget.open_app" = "افتح PulseTrack";
+"widget.ring.move" = "حركة";
+"widget.ring.ex" = "تمرين";
+"widget.ring.stand" = "وقوف";
+"widget.config.description" = "اختر ما تريد ظهوره في الودجت";
+"widget.config.show_readiness" = "درجة الجاهزية";
+"widget.config.show_headline" = "وصف حالتك";
+"widget.config.show_rings" = "حلقات النشاط";
+"widget.config.show_sleep" = "النوم";
+"widget.config.show_sleep_desc" = "كم نمت الليلة الماضية وملاحظة عن جودة نومك.";
+"widget.config.show_steps" = "خطوات اليوم";
+"widget.config.show_steps_desc" = "عدد خطواتك من الجوال أو الساعة.";
+"widget.config.show_resting_hr" = "نبض الراحة";
+"widget.config.show_resting_hr_desc" = "آخر نبض راحة مسجّل في تطبيق الصحة.";
+"widget.config.show_hrv" = "تقلب النبض";
+"widget.config.show_hrv_desc" = "مؤشر التعافي (HRV).";
+"widget.config.show_workouts" = "التمارين (7 أيام)";
+"widget.config.show_workouts_desc" = "كم تمريناً سجّلته هذا الأسبوع.";
+"widget.config.show_distance" = "المسافة اليوم";
+"widget.config.show_distance_desc" = "مسافة المشي والجري بالكيلومتر.";
+"widget.config.show_exercise" = "دقائق التمرين";
+"widget.config.show_exercise_desc" = "دقائق التمرين اليوم من حلقة النشاط.";
+"widget.config.show_ring_labels" = "شرح الحلقات";
+"widget.config.show_ring_labels_desc" = "يظهر اسم كل حلقة ومعناها تحت الدائرة.";
+"widget.config.empty_hint" = "فعّل خياراً واحداً على الأقل.";
+"widget.sleep.title" = "النوم";
+"widget.sleep.value" = "%.1f س · %@";
+"widget.sleep.short" = "%.1f س";
+"widget.steps.title" = "خطوات اليوم";
+"widget.rhr.title" = "نبض الراحة";
+"widget.rhr.value" = "%.0f";
+"widget.hrv.title" = "تقلب النبض";
+"widget.hrv.value" = "%.0f ms";
+"widget.workouts.title" = "التمارين";
+"widget.workouts.value" = "%d · 7 أيام";
+"widget.distance.title" = "المسافة";
+"widget.distance.value" = "%.1f كم";
+"widget.exercise.title" = "التمرين";
+"widget.exercise.value" = "%d د";
+"widget.ring.move_desc" = "هدف الحركة";
+"widget.ring.ex_desc" = "دقائق التمرين";
+"widget.ring.stand_desc" = "ساعات الوقوف";
+
+/* Widget preview */
+"preview.title" = "معاينة الودجت";
+"preview.small" = "ودجت صغير";
+"preview.medium" = "ودجت متوسط";
+"preview.hint" = "على الشاشة الرئيسية: اضغط مطولاً على الودجت ← تعديل الودجت، واستخدم نفس الخيارات.";
+"preview.size_note" = "إذا فعّلت عناصر كثيرة، يصغّر النص تلقائياً ليناسب حجم الودجت.";
+"preview.overflow.title" = "قد يُقصّ جزء من المحتوى";
+"preview.overflow.message" = "%.0f pt خارج إطار %@.";
+"preview.overflow.tight" = "ودجت %@ مزدحم وقد يُقصّ على بعض الأجهزة.";
+"preview.overflow.suggest_medium" = "استخدم الودجت المتوسط لعرض عناصر أكثر";
+"preview.overflow.suggest_labels" = "أوقف شرح الحلقات";
+"preview.overflow.suggest_headline" = "أخفِ وصف حالة الجاهزية";
+"preview.overflow.suggest_fewer" = "اعرض عدداً أقل من المؤشرات";
+"preview.fit.ok" = "مناسب";
+"preview.fit.tight" = "مزدحم";
+"preview.fit.clip" = "يُقصّ";
