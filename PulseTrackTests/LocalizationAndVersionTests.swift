@@ -39,23 +39,25 @@ struct ProjectVersionConsistencyTests {
     @Test func xcconfigIsSingleVersionSource() throws {
         let root = projectRoot()
         let xcconfig = try String(contentsOf: root.appendingPathComponent("Config/Version.xcconfig"), encoding: .utf8)
-        #expect(xcconfig.contains("MARKETING_VERSION = 1.1"))
-        #expect(xcconfig.contains("CURRENT_PROJECT_VERSION = 3"))
+        #expect(xcconfig.contains("MARKETING_VERSION = 1.2"))
+        #expect(xcconfig.contains("CURRENT_PROJECT_VERSION = 4"))
 
         let pbxproj = try String(contentsOf: root.appendingPathComponent("PulseTrack.xcodeproj/project.pbxproj"), encoding: .utf8)
         #expect(pbxproj.contains("Config/Version.xcconfig"))
         #expect(!pbxproj.contains("CURRENT_PROJECT_VERSION = 2"))
+        #expect(!pbxproj.contains("CURRENT_PROJECT_VERSION = 3"))
+        #expect(!pbxproj.contains("MARKETING_VERSION = 1.1"))
         let marketing = matches("MARKETING_VERSION = ([^;]+);", in: pbxproj)
         let builds = matches("CURRENT_PROJECT_VERSION = ([^;]+);", in: pbxproj)
-        #expect(Set(marketing) == ["1.1"] || Set(marketing).isEmpty)
-        #expect(Set(builds).subtracting(["3"]).isEmpty)
+        #expect(marketing.isEmpty, "Version must come only from Config/Version.xcconfig")
+        #expect(builds.isEmpty, "Build number must come only from Config/Version.xcconfig")
     }
 
     @Test func appBundleMatchesXcconfigWhenHosted() {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String
-        #expect(version == "1.1")
-        #expect(build == "3")
+        #expect(version == "1.2")
+        #expect(build == "4")
     }
 }
 
