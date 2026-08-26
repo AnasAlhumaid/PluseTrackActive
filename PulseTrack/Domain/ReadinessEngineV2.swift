@@ -31,22 +31,44 @@ enum ReadinessEngineV2 {
         var factors = [sleep, hrv, rhr, load]
         let available = factors.filter { $0.availability.isAvailable && $0.intendedWeight > 0 }
         let coverage = available.reduce(0) { $0 + $1.intendedWeight }
-        let weightSum = coverage
+        let eligible = hasSufficientRecoveryEvidence(
+            sleepAvailable: sleep.availability.isAvailable,
+            hrvAvailable: hrv.availability.isAvailable,
+            rhrAvailable: rhr.availability.isAvailable,
+            watchMode: watchMode
+        )
 
-        for index in factors.indices {
-            if factors[index].availability.isAvailable, factors[index].intendedWeight > 0, weightSum > 0 {
-                factors[index].effectiveWeight = factors[index].intendedWeight / weightSum
-            } else {
+        let weightSum = coverage
+        if eligible {
+            for index in factors.indices {
+                if factors[index].availability.isAvailable, factors[index].intendedWeight > 0, weightSum > 0 {
+                    factors[index].effectiveWeight = factors[index].intendedWeight / weightSum
+                } else {
+                    factors[index].effectiveWeight = 0
+                }
+            }
+        } else {
+            for index in factors.indices {
                 factors[index].effectiveWeight = 0
             }
         }
 
-        let confidence = confidenceLevel(coverage: coverage)
+        let coverageConfidence = confidenceLevel(coverage: coverage)
+        let confidence: ReadinessConfidence
         let rawScore: Double?
-        if confidence == .unavailable || available.isEmpty {
+        let scoreAvailability: ReadinessFactorAvailability
+        if !eligible {
+            confidence = .unavailable
             rawScore = nil
+            scoreAvailability = .insufficientRecoveryEvidence
+        } else if coverageConfidence == .unavailable || available.isEmpty {
+            confidence = coverageConfidence
+            rawScore = nil
+            scoreAvailability = .missing
         } else {
+            confidence = coverageConfidence
             rawScore = PiecewiseLinear.clampScore(factors.reduce(0.0) { $0 + $1.contribution })
+            scoreAvailability = .available
         }
         let score = Self.intScore(from: rawScore)
         let tier = tier(for: score)
@@ -61,11 +83,28 @@ enum ReadinessEngineV2 {
             evaluationDate: inputs.evaluationDate,
             factors: factors.map(\.published),
             headlineKey: "readiness.v2.tier.\(tier.rawValue)",
-            detailKey: detailKey(for: tier, watchMode: watchMode),
+            detailKey: detailKey(for: tier, watchMode: watchMode, eligible: eligible),
             confidenceKey: "readiness.v2.confidence.\(confidence.rawValue)",
             usesWatchHeartMetrics: watchMode,
-            calculationIdentity: calculationIdentity(inputs: inputs, evaluationDate: inputs.evaluationDate)
+            calculationIdentity: calculationIdentity(inputs: inputs, evaluationDate: inputs.evaluationDate),
+            scoreAvailability: scoreAvailability
         )
+    }
+
+    static func hasSufficientRecoveryEvidence(
+        sleepAvailable: Bool,
+        hrvAvailable: Bool,
+        rhrAvailable: Bool,
+        watchMode: Bool
+    ) -> Bool {
+        if !watchMode {
+            return sleepAvailable
+        }
+        if sleepAvailable { return true }
+        var heartCoverage = 0.0
+        if hrvAvailable { heartCoverage += ReadinessV2Thresholds.watchHRVWeight }
+        if rhrAvailable { heartCoverage += ReadinessV2Thresholds.watchRHRWeight }
+        return heartCoverage + 1e-9 >= ReadinessV2Thresholds.minimumPrimaryRecoveryCoverage
     }
 
     static func calculationIdentity(inputs: ReadinessV2Inputs, evaluationDate: Date) -> String {
@@ -299,12 +338,13 @@ enum ReadinessEngineV2 {
         factor.currentValue = acute
         factor.baselineValue = baseline
         factor.availability = .available
-        if ratio <= 1.20 {
+        if ratio <= ReadinessV2Thresholds.loadUsualMaxRatio {
             factor.direction = .positive
+            factor.explanationKey = "readiness.v2.factor.load.positive"
         } else {
             factor.direction = direction(for: score)
+            factor.explanationKey = "readiness.v2.factor.load.attention"
         }
-        factor.explanationKey = "readiness.v2.factor.load.\(factor.direction.rawKey)"
         return factor
     }
 
@@ -333,7 +373,8 @@ enum ReadinessEngineV2 {
         return .attention
     }
 
-    private static func detailKey(for tier: ReadinessTier, watchMode: Bool) -> String {
+    private static func detailKey(for tier: ReadinessTier, watchMode: Bool, eligible: Bool) -> String {
+        if !eligible { return "readiness.v2.detail.insufficient_recovery" }
         if tier == .unavailable { return "readiness.v2.detail.unavailable" }
         if !watchMode { return "readiness.v2.detail.iphone.\(tier.rawValue)" }
         return "readiness.v2.detail.\(tier.rawValue)"

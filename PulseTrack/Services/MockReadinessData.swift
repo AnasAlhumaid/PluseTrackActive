@@ -11,10 +11,12 @@ enum MockReadinessScenario: String {
     case watchHighConfidence
     case iPhoneHighConfidence
     case missingData
+    case iPhoneLoadOnly
 
     static var fromLaunchArguments: MockReadinessScenario {
         let args = ProcessInfo.processInfo.arguments
         if args.contains("-ScreenshotMissingReadiness") { return .missingData }
+        if args.contains("-ScreenshotLoadOnly") { return .iPhoneLoadOnly }
         if args.contains("-ScreenshotIPhone") { return .iPhoneHighConfidence }
         return .watchHighConfidence
     }
@@ -33,6 +35,14 @@ enum MockReadinessData {
             return makeBundle(now: now, calendar: calendar, watchHeart: true)
         case .iPhoneHighConfidence:
             return makeBundle(now: now, calendar: calendar, watchHeart: false)
+        case .iPhoneLoadOnly:
+            return makeBundle(
+                now: now,
+                calendar: calendar,
+                watchHeart: false,
+                includeSleep: false,
+                todaySteps: 1_400
+            )
         }
     }
 
@@ -60,7 +70,13 @@ enum MockReadinessData {
         )
     }
 
-    private static func makeBundle(now: Date, calendar: Calendar, watchHeart: Bool) -> ReadinessHistoryBundle {
+    private static func makeBundle(
+        now: Date,
+        calendar: Calendar,
+        watchHeart: Bool,
+        includeSleep: Bool = true,
+        todaySteps: Double = 9_842
+    ) -> ReadinessHistoryBundle {
         let today = calendar.startOfDay(for: now)
         var sleepNights: [SleepNight] = []
         var hrv: [DailyHRV] = []
@@ -72,12 +88,12 @@ enum MockReadinessData {
         for offset in 0...28 {
             guard let day = calendar.date(byAdding: .day, value: -offset, to: today) else { continue }
             let isToday = offset == 0
-            let stepValue: Double = isToday ? 9_842 : 8_200
+            let stepValue: Double = isToday ? todaySteps : 8_200
             let exerciseValue: Double = isToday ? 37 : 34
             steps.append(DailyStepCount(dayStart: day, steps: stepValue))
             exercise.append(DailyExerciseMinutes(dayStart: day, minutes: exerciseValue))
 
-            if offset <= 14 {
+            if includeSleep, offset <= 14 {
                 let hours: Double = offset == 0 ? 8.0 : 7.8
                 let end = calendar.date(byAdding: .hour, value: 7, to: day) ?? day
                 if end <= now {

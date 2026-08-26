@@ -489,6 +489,10 @@ struct ReadinessLocalizationAndAccessibilityTests {
             "readiness.v2.a11y.score",
             "readiness.v2.why",
             "readiness.v2.watch_not_included",
+            "readiness.v2.detail.insufficient_recovery",
+            "readiness.v2.detail.iphone.sleep_help",
+            "readiness.v2.factor.load.not_enough",
+            "readiness.v2.contribution.up_to",
         ] {
             #expect(en.contains("\"\(key)\""))
             #expect(ar.contains("\"\(key)\""))

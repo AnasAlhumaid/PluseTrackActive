@@ -27,6 +27,7 @@ enum ReadinessFactorAvailability: Equatable, Sendable {
     case invalidValue
     case notWatchBacked
     case belowCoverage
+    case insufficientRecoveryEvidence
 
     var isAvailable: Bool { self == .available }
 }
@@ -166,6 +167,7 @@ struct ReadinessV2Result: Equatable, Sendable {
     let confidenceKey: String
     let usesWatchHeartMetrics: Bool
     let calculationIdentity: String
+    let scoreAvailability: ReadinessFactorAvailability
 
     var usesIPhoneMode: Bool { !usesWatchHeartMetrics }
 }
@@ -206,6 +208,10 @@ enum ReadinessV2Thresholds {
     static let highCoverage = 0.80
     static let mediumCoverage = 0.50
     static let lowCoverage = 0.25
+    /// Primary recovery evidence required before a numeric score. Load is excluded.
+    static let minimumPrimaryRecoveryCoverage = 0.35
+    /// Load ratios at or below this do not reduce readiness.
+    static let loadUsualMaxRatio = 1.20
 }
 
 enum ReadinessHistoryPolicy {

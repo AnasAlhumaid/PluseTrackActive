@@ -29,7 +29,7 @@ struct ReadinessBreakdownSheet: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     ForEach(visibleFactors) { factor in
-                        factorRow(factor)
+                        factorRow(factor, result: result)
                     }
                 }
                 .padding(.horizontal, 16)
@@ -93,29 +93,54 @@ struct ReadinessBreakdownSheet: View {
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
-    private func factorRow(_ factor: ReadinessFactorV2) -> some View {
+    private func factorRow(_ factor: ReadinessFactorV2, result: ReadinessV2Result?) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text(ReadinessPresentation.factorTitle(factor.factorID))
                     .font(.system(size: 14, weight: .heavy, design: .rounded))
                     .foregroundStyle(.white)
+                    .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 8)
-                Text(factor.score.map { "\(Int($0.rounded()))" } ?? "—")
-                    .font(.system(size: 16, weight: .heavy, design: .rounded))
+                Text(ReadinessPresentation.factorScoreText(factor))
+                    .font(.system(size: factor.factorID == .recentLoad ? 12 : 16, weight: .heavy, design: .rounded))
                     .foregroundStyle(color(for: factor.direction))
+                    .padding(.horizontal, factor.factorID == .recentLoad ? 8 : 0)
+                    .padding(.vertical, factor.factorID == .recentLoad ? 4 : 0)
+                    .background(
+                        factor.factorID == .recentLoad
+                            ? color(for: factor.direction).opacity(0.16)
+                            : Color.clear
+                    )
+                    .clipShape(Capsule())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
             Text(L10n.string(factor.explanationKey))
                 .font(.system(size: 12, weight: .medium, design: .rounded))
                 .foregroundStyle(Color.white.opacity(0.7))
                 .fixedSize(horizontal: false, vertical: true)
-            HStack {
-                labeledValue(L10n.string("readiness.v2.current"), ReadinessPresentation.formattedValue(factor.currentValue, unitKey: factor.unitKey))
-                labeledValue(L10n.string("readiness.v2.baseline"), ReadinessPresentation.formattedValue(factor.baselineValue, unitKey: factor.unitKey))
+            if factor.factorID == .recentLoad {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(ReadinessPresentation.loadComparisonText(for: factor))
+                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                        .foregroundStyle(.white)
+                    if let percent = ReadinessPresentation.loadPercentOfUsual(for: factor) {
+                        Text(percent)
+                            .font(.system(size: 12, weight: .medium, design: .rounded))
+                            .foregroundStyle(Color.white.opacity(0.72))
+                    }
+                }
+            } else {
+                HStack {
+                    labeledValue(L10n.string("readiness.v2.current"), ReadinessPresentation.formattedValue(factor.currentValue, unitKey: factor.unitKey))
+                    labeledValue(L10n.string("readiness.v2.baseline"), ReadinessPresentation.formattedValue(factor.baselineValue, unitKey: factor.unitKey))
+                }
             }
-            if factor.availability.isAvailable {
-                Text(ReadinessPresentation.contributionPercent(factor))
+            if let result, let footnote = ReadinessPresentation.factorFootnote(factor, result: result) {
+                Text(footnote)
                     .font(.system(size: 11, weight: .semibold, design: .rounded))
                     .foregroundStyle(SportyTheme.ice.opacity(0.85))
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(12)

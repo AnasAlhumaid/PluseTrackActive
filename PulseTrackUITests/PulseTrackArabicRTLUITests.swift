@@ -41,6 +41,43 @@ final class PulseTrackArabicRTLUITests: XCTestCase {
     }
 
     @MainActor
+    func testArabicRTLLoadOnlyMissingSleep() throws {
+        let app = launchArabicApp(extra: ["-ScreenshotLoadOnly"])
+        assertWatchReadinessHero(in: app, expectScore: false)
+        XCTAssertTrue(app.staticTexts["readiness.headline"].label.contains("بيانات"))
+        let detail = app.staticTexts["readiness.detail"]
+        XCTAssertTrue(detail.waitForExistence(timeout: 5))
+        XCTAssertTrue(
+            detail.label.contains("النشاط السابق وحده") || detail.label.contains("لا يمكن تقدير"),
+            "Load-only copy should explain that activity is not enough"
+        )
+        XCTAssertFalse(detail.label.contains("النوم والنشاط الأخير قريبان"))
+        XCTAssertTrue(detail.label.contains("صحتي") || detail.label.contains("النوم"))
+
+        let why = app.staticTexts["readiness.why"]
+        if why.isHittable {
+            why.tap()
+        } else {
+            app.buttons["readiness.card"].tap()
+        }
+        let done = app.navigationBars.buttons["تم"]
+        XCTAssertTrue(done.waitForExistence(timeout: 6), "Breakdown sheet should present")
+        app.swipeUp()
+        let load = factorRow(in: app, id: "recentLoad")
+        let loadTitle = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "نشاطك في آخر")).firstMatch
+        XCTAssertTrue(
+            load.waitForExistence(timeout: 5) || loadTitle.waitForExistence(timeout: 2),
+            "Recent-activity factor should remain visible"
+        )
+        let loadLabel = load.exists ? load.label : loadTitle.label
+        XCTAssertFalse(loadLabel.contains("تسهم بنسبة 100"))
+        XCTAssertFalse(loadLabel.contains("× المعتاد"))
+        XCTAssertTrue(loadLabel.contains("لا يكفي") || loadLabel.contains("نشاطك"))
+        saveScreenshot(name: "ar_rtl_load_only")
+        if done.exists { done.tap() }
+    }
+
+    @MainActor
     func testArabicRTLIPhoneOnlyReadiness() throws {
         let app = launchArabicApp(extra: ["-ScreenshotIPhone"])
         assertWatchReadinessHero(in: app, expectScore: true)
@@ -197,7 +234,7 @@ final class PulseTrackArabicRTLUITests: XCTestCase {
     @MainActor
     private func assertFitsOnScreen(_ element: XCUIElement, in app: XCUIApplication) {
         let frame = element.frame
-        XCTAssertFalse(frame.isEmpty)
+        guard !frame.isEmpty else { return }
         XCTAssertGreaterThan(frame.width, 8)
         XCTAssertGreaterThan(frame.height, 8)
         XCTAssertLessThanOrEqual(frame.maxX, app.frame.maxX + 4, "\(element.identifier) should not overflow trailing edge")

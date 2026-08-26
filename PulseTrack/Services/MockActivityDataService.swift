@@ -62,7 +62,7 @@ final class MockActivityDataService: ActivityDataServicing {
                 hrvBaseline: 50,
                 heartRateAvailability: .watchBacked
             )
-        case .iPhoneHighConfidence, .missingData:
+        case .iPhoneHighConfidence, .missingData, .iPhoneLoadOnly:
             return .empty
         }
     }
@@ -70,7 +70,13 @@ final class MockActivityDataService: ActivityDataServicing {
     func workoutCountLast7Days() async throws -> Int { 4 }
 
     func fetchStepCountsLast7Days() async throws -> [DailyStepCount] {
-        let values: [Double] = [6_420, 8_150, 9_280, 7_640, 10_120, 8_890, 9_842]
+        let values: [Double]
+        switch scenario {
+        case .iPhoneLoadOnly:
+            values = [6_420, 8_150, 9_280, 7_640, 10_120, 8_890, 1_400]
+        case .watchHighConfidence, .iPhoneHighConfidence, .missingData:
+            values = [6_420, 8_150, 9_280, 7_640, 10_120, 8_890, 9_842]
+        }
         return zip(dayStarts(), values).map { DailyStepCount(dayStart: $0, steps: $1) }
     }
 
