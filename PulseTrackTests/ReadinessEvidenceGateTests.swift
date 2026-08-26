@@ -27,7 +27,7 @@ struct ReadinessEvidenceGateTests {
         #expect(result.headlineKey == "readiness.v2.tier.unavailable")
     }
 
-    @Test func iPhoneSleepOnlyCanProduceLowConfidenceScore() {
+    @Test func iPhoneSleepOnlyCanProduceMediumConfidenceScore() {
         var inputs = Self.loadOnlyIPhone()
         inputs.acuteLoad = nil
         inputs.baselineLoad = nil
