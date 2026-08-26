@@ -2,7 +2,7 @@
 //  ScreenshotExportRunnerView.swift
 //  PulseTrack
 //
-//  Launch with -ExportScreenshots to save 3 PNGs with dummy Health data.
+//  Developer-only UI. Launch with -ExportScreenshots. Not shown to App Store users.
 //
 
 import SwiftUI
@@ -55,8 +55,8 @@ struct ScreenshotExportRunnerView: View {
     @MainActor
     private func runExport() async {
         await viewModel.load()
-        guard viewModel.errorMessage == nil else {
-            status = viewModel.errorMessage ?? "Failed to load sample data."
+        guard viewModel.loadError == nil else {
+            status = L10n.string("error.authorization_failed")
             return
         }
 

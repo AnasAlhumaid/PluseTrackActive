@@ -4,62 +4,81 @@
 //
 
 import Foundation
-import HealthKit
 
 /// Coalesces HealthKit / background refresh and pushes results to the dashboard + widget.
 actor ActivitySyncCoordinator {
     static let shared = ActivitySyncCoordinator()
 
-    private let activityService: ActivityDataServicing
+    private var activityService: ActivityDataServicing
+    private let authorizationState: HealthAuthorizationStateStoring
     private var lastRefreshAt: Date?
-    private var refreshInFlight = false
-    private let minimumInterval: TimeInterval = 45
+    private var inFlight: Task<ActivityRefreshOutput?, Never>?
+    var minimumInterval: TimeInterval = 45
     private var uiApplyHandler: (@MainActor (ActivityRefreshOutput) -> Void)?
 
-    init(activityService: ActivityDataServicing = HealthKitActivityService()) {
+    init(
+        activityService: ActivityDataServicing = HealthKitActivityService(),
+        authorizationState: HealthAuthorizationStateStoring = UserDefaultsHealthAuthorizationStateStore.shared
+    ) {
         self.activityService = activityService
+        self.authorizationState = authorizationState
+    }
+
+    func setActivityService(_ service: ActivityDataServicing) {
+        activityService = service
     }
 
     func setUIApplyHandler(_ handler: @escaping @MainActor (ActivityRefreshOutput) -> Void) {
         uiApplyHandler = handler
     }
 
-    func requestRefresh(force: Bool = false) async {
-        guard activityService.isHealthDataAvailable else { return }
-        guard !refreshInFlight else { return }
+    func markAuthorizationRequestCompleted() {
+        authorizationState.hasCompletedAuthorizationRequest = true
+    }
+
+    func requestRefresh(force: Bool = false) async -> ActivityRefreshOutput? {
+        // Do not use HKAuthorizationStatus.sharingAuthorized here. That flag is
+        // write/share status; PulseTrack is read-only and Apple does not expose
+        // per-type read grants.
+        guard HealthRefreshEligibility.canRefresh(
+            isHealthDataAvailable: activityService.isHealthDataAvailable,
+            hasCompletedAuthorizationRequest: authorizationState.hasCompletedAuthorizationRequest
+        ) else {
+            return nil
+        }
+
+        if let inFlight {
+            return await inFlight.value
+        }
+
         if !force, let lastRefreshAt, Date().timeIntervalSince(lastRefreshAt) < minimumInterval {
-            return
+            return nil
         }
 
-        refreshInFlight = true
-        defer {
-            refreshInFlight = false
-            lastRefreshAt = Date()
-        }
-
-        guard isAuthorizedForBackgroundRefresh else { return }
-
-        guard let output = await ActivityRefreshPipeline.refresh(using: activityService) else { return }
-
-        BackgroundRefreshScheduler.scheduleNextRefresh()
-
-        if let uiApplyHandler {
-            await uiApplyHandler(output)
-        }
+        let task = Task { await self.performRefresh() }
+        inFlight = task
+        let output = await task.value
+        inFlight = nil
+        lastRefreshAt = Date()
+        return output
     }
 
     func startHealthKitObservers() {
-        guard activityService is HealthKitActivityService else { return }
-        HealthKitBackgroundSync.shared.start { [weak self] in
-            await self?.requestRefresh(force: false)
+        guard activityService.isLiveHealthKit else { return }
+        guard authorizationState.hasCompletedAuthorizationRequest else { return }
+        HealthKitBackgroundSync.shared.start {
+            _ = await ActivitySyncCoordinator.shared.requestRefresh(force: false)
         }
     }
 
-    private var isAuthorizedForBackgroundRefresh: Bool {
-        guard let stepType = HKQuantityType.quantityType(forIdentifier: .stepCount),
-              let service = activityService as? HealthKitActivityService else {
-            return false
+    private func performRefresh() async -> ActivityRefreshOutput? {
+        guard let output = await ActivityRefreshPipeline.refresh(using: activityService) else {
+            return nil
         }
-        return service.authorizationStatus(for: stepType) == .sharingAuthorized
+        BackgroundRefreshScheduler.scheduleNextRefresh()
+        if let uiApplyHandler {
+            await uiApplyHandler(output)
+        }
+        return output
     }
 }

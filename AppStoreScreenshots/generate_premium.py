@@ -9,21 +9,21 @@ SCREENSHOT_RADIUS = 75
 SCREENS = [
     {
         "img": "/Users/anashamad/Library/Application Support/Cursor/User/workspaceStorage/empty-window/images/Simulator Screenshot - iPhone 17 Pro - 2026-06-02 at 07.32.16-7660203f-dc95-4a28-84c1-2d03669d05a2.png",
-        "hl_white": "Know Your ",
-        "hl_accent": "Body Better",
-        "subtitle": "Track readiness, recovery, heart rate, sleep,\nand daily activity in one powerful dashboard."
+        "hl_white": "Your Daily ",
+        "hl_accent": "Readiness",
+        "subtitle": "Steps, sleep, and weekly load\nprocessed on your iPhone."
     },
     {
         "img": "/Users/anashamad/Library/Application Support/Cursor/User/workspaceStorage/empty-window/images/Simulator Screenshot - iPhone 17 Pro - 2026-06-02 at 07.32.22-a98713fb-93e5-42da-b8d6-0630230816b3.png",
-        "hl_white": "Train Smarter ",
-        "hl_accent": "Every Day",
-        "subtitle": "Understand when to push harder and when\nyour body needs recovery."
+        "hl_white": "Seven-Day ",
+        "hl_accent": "Activity Trends",
+        "subtitle": "Charts from Apple Health —\nno PulseTrack account required."
     },
     {
         "img": "/Users/anashamad/Library/Application Support/Cursor/User/workspaceStorage/empty-window/images/Simulator Screenshot - iPhone 17 Pro - 2026-06-02 at 07.32.26-200784db-ded7-4520-bc18-1698adaa7bfb.png",
-        "hl_white": "Your Complete ",
-        "hl_accent": "Health Companion",
-        "subtitle": "Monitor sleep, workouts, steps, movement,\nand long-term wellness trends."
+        "hl_white": "Readiness on Your ",
+        "hl_accent": "Home Screen",
+        "subtitle": "Private and on device.\nHome Screen and Lock Screen widgets."
     }
 ]
 

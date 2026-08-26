@@ -20,7 +20,7 @@ private enum LockL10n {
     }
 }
 
-private let lockSuiteName = "group.AnasAlhumaid.PulseTrack"
+private let lockSuiteName = SharedAppGroup.suiteName
 
 struct PulseTrackLockScreenWidget: Widget {
     let kind: String = "PulseTrackLockWidget"
@@ -69,7 +69,12 @@ struct LockScreenProvider: TimelineProvider {
 
     private func loadEntry() -> LockScreenEntry {
         let snap = WidgetSharedSnapshot.load(from: lockSuiteName)
-        let headline = snap.headline.isEmpty ? LockL10n.string("widget.open_app") : snap.headline
+        let headline: String
+        if snap.isPlaceholder || snap.headline.isEmpty {
+            headline = LockL10n.string("widget.open_app")
+        } else {
+            headline = snap.headline
+        }
         return LockScreenEntry(
             date: Date(),
             readiness: snap.readiness,
@@ -86,16 +91,26 @@ struct PulseTrackLockScreenWidgetView: View {
     var entry: LockScreenEntry
 
     var body: some View {
-        switch family {
-        case .accessoryCircular:
-            circularLayout
-        case .accessoryRectangular:
-            rectangularLayout
-        case .accessoryInline:
-            inlineLayout
-        default:
-            circularLayout
+        Group {
+            switch family {
+            case .accessoryCircular:
+                circularLayout
+            case .accessoryRectangular:
+                rectangularLayout
+            case .accessoryInline:
+                inlineLayout
+            default:
+                circularLayout
+            }
         }
+        .environment(\.layoutDirection, lockLayoutDirection)
+    }
+
+    private var lockLayoutDirection: LayoutDirection {
+        guard let code = Locale.current.language.languageCode?.identifier else {
+            return .leftToRight
+        }
+        return Locale.characterDirection(forLanguage: code) == .rightToLeft ? .rightToLeft : .leftToRight
     }
 
     private var circularLayout: some View {

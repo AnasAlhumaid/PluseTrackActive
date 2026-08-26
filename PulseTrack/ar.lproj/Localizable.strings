@@ -4,6 +4,9 @@
 "dashboard.offline" = "على جهازك · بدون إنترنت";
 "dashboard.loading" = "نجلب بياناتك من تطبيق الصحة…";
 "dashboard.health_access_needed" = "فعّل صلاحية تطبيق الصحة";
+"dashboard.health_unavailable_title" = "تطبيق الصحة غير متاح";
+"dashboard.authorization_failed_title" = "تعذّر الاتصال بتطبيق الصحة";
+"dashboard.no_samples_hint" = "لا توجد عينات صحية بعد. استخدم iPhone للخطوات أو ارتدِ Apple Watch ثم حدّث. الرسوم الفارغة لا تعني دائماً أن الإذن مرفوض.";
 "dashboard.health_settings_hint" = "من الإعدادات ← الخصوصية ← الصحة ← PulseTrack، اسمح بالنشاط والتمارين والخطوات ونبض الراحة وتقلب النبض والنوم والمسافة.";
 "dashboard.try_again" = "حاول مرة أخرى";
 "dashboard.ready" = "جاهز";
@@ -29,6 +32,14 @@
 "baseline.steps" = "خطوات";
 "baseline.ex_min" = "دقائق تمرين";
 "baseline.rhr" = "نبض الراحة";
+"baseline.hrv" = "HRV";
+"baseline.hrv_value" = "%d ms";
+"sleep.hours_short" = "%.1f س";
+"chart.day" = "اليوم";
+"chart.steps" = "الخطوات";
+"chart.minutes" = "الدقائق";
+"chart.bpm" = "نبضة/د";
+"chart.ms" = "ms";
 "dashboard.workouts_7d_title" = "تمارين · 7 أيام";
 "highlight.best_steps" = "أكثر يوم خطوات";
 "highlight.lowest_rhr" = "أقل نبض راحة";
@@ -179,6 +190,7 @@
 /* Errors & warnings */
 "error.health_unavailable" = "تطبيق الصحة غير متاح على هذا الجهاز.";
 "error.health_denied" = "لم تسمح للتطبيق بالوصول إلى بيانات الصحة.";
+"error.authorization_failed" = "تعذّر إكمال تفويض تطبيق الصحة. حاول مرة أخرى، أو فعّل الأنواع من الإعدادات ← الخصوصية ← الصحة ← PulseTrack.";
 "category.activity_rings" = "حلقات النشاط";
 "category.exercise_history" = "سجل التمارين";
 "category.recovery" = "التعافي (نبض الراحة / تقلب النبض)";

@@ -25,27 +25,27 @@ PHONE_RADIUS = 88
 
 SCREENS = [
     {
-        "line1": "Train Smarter",
+        "line1": "Your Daily",
         "line1_color": WHITE,
-        "line2": "Every Day",
+        "line2": "Readiness",
         "line2_color": NEON,
-        "subtitle": "Readiness, steps, and trends in one view.",
+        "subtitle": "Steps, sleep, and weekly load on your iPhone.",
         "scroll": 0.0,
     },
     {
-        "line1": "Know Your",
+        "line1": "Seven-Day",
         "line1_color": WHITE,
-        "line2": "Recovery",
+        "line2": "Activity Trends",
         "line2_color": NEON,
-        "subtitle": "Sleep, load, and streaks — on your iPhone.",
+        "subtitle": "Charts from Apple Health — private and on device.",
         "scroll": 0.30,
     },
     {
-        "line1": "Track Every",
+        "line1": "Readiness on Your",
         "line1_color": WHITE,
-        "line2": "Trend",
+        "line2": "Home Screen",
         "line2_color": NEON,
-        "subtitle": "Steps, exercise, HR and HRV — 7 days.",
+        "subtitle": "Home Screen and Lock Screen widgets. No account.",
         "scroll": 0.52,
     },
 ]

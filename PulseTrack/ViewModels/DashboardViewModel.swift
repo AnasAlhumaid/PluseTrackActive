@@ -6,11 +6,16 @@
 import Combine
 import Foundation
 
+enum DashboardLoadError: Equatable {
+    case healthUnavailable
+    case authorizationFailed
+}
+
 @MainActor
 final class DashboardViewModel: ObservableObject {
-    @Published private(set) var authorizationDenied = false
+    @Published private(set) var loadError: DashboardLoadError?
     @Published private(set) var isLoading = true
-    @Published private(set) var errorMessage: String?
+    @Published private(set) var showNoSamplesHint = false
     @Published private(set) var loadWarning: String?
     @Published private(set) var readinessScore: Int = 0
     @Published private(set) var readinessHeadline: String = "—"
@@ -33,6 +38,7 @@ final class DashboardViewModel: ObservableObject {
     @Published private(set) var lastUpdatedAt: Date?
 
     private let activityService: ActivityDataServicing
+    private let authorizationState: HealthAuthorizationStateStoring
     private var hasLoadedOnce = false
 
     var stepGoalProgress: Double {
@@ -42,6 +48,15 @@ final class DashboardViewModel: ObservableObject {
 
     var stepsRemaining: Int {
         max(dailyStepGoal - todaySteps, 0)
+    }
+
+    var hasAnyDisplayedData: Bool {
+        todaySteps > 0
+            || hasMeaningfulRingData
+            || analytics.sleep != nil
+            || workoutsLast7 > 0
+            || weeklySteps.contains { $0.steps > 0 }
+            || weeklyExercise.contains { $0.minutes > 0 }
     }
 
     /// Rings with real progress from Health (often empty on iPhone-only setups).
@@ -54,8 +69,12 @@ final class DashboardViewModel: ObservableObject {
         return rings.move > 0.01 || rings.exercise > 0.01 || rings.stand > 0.01
     }
 
-    init(activityService: ActivityDataServicing) {
+    init(
+        activityService: ActivityDataServicing,
+        authorizationState: HealthAuthorizationStateStoring = UserDefaultsHealthAuthorizationStateStore.shared
+    ) {
         self.activityService = activityService
+        self.authorizationState = authorizationState
         lastUpdatedAt = WidgetDataStore.lastUpdatedAt
     }
 
@@ -64,9 +83,9 @@ final class DashboardViewModel: ObservableObject {
         if showLoadingUI || !hasLoadedOnce {
             isLoading = true
         }
-        errorMessage = nil
-        authorizationDenied = false
+        loadError = nil
         loadWarning = nil
+        showNoSamplesHint = false
         defer {
             isLoading = false
             isRefreshing = false
@@ -74,23 +93,33 @@ final class DashboardViewModel: ObservableObject {
         }
 
         guard activityService.isHealthDataAvailable else {
-            errorMessage = L10n.string("error.health_unavailable")
+            loadError = .healthUnavailable
             return
         }
 
         do {
             try await activityService.requestAuthorization()
+            if activityService.isLiveHealthKit {
+                authorizationState.hasCompletedAuthorizationRequest = true
+                await ActivitySyncCoordinator.shared.markAuthorizationRequestCompleted()
+                await ActivitySyncCoordinator.shared.startHealthKitObservers()
+            }
+        } catch ActivityServiceError.healthKitNotAvailable {
+            loadError = .healthUnavailable
+            return
         } catch {
-            authorizationDenied = true
-            errorMessage = error.localizedDescription
+            loadError = .authorizationFailed
             return
         }
 
-        Task {
-            await ActivitySyncCoordinator.shared.startHealthKitObservers()
-        }
-
         dailyStepGoal = StepGoalStore.dailyGoal
+
+        if activityService.isLiveHealthKit {
+            if let output = await ActivitySyncCoordinator.shared.requestRefresh(force: true) {
+                apply(output)
+                return
+            }
+        }
 
         guard let output = await ActivityRefreshPipeline.refresh(using: activityService) else { return }
         apply(output)
@@ -121,6 +150,8 @@ final class DashboardViewModel: ObservableObject {
         dailyStepGoal = StepGoalStore.dailyGoal
         applyReadiness(output.readiness)
         lastUpdatedAt = WidgetDataStore.lastUpdatedAt ?? Date()
+        showNoSamplesHint = output.loadWarning == nil && !hasAnyDisplayedData
+        loadError = nil
     }
 
     private func applyReadiness(_ result: ReadinessResult) {

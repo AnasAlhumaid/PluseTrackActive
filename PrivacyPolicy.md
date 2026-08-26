@@ -1,14 +1,14 @@
-# Privacy Policy for PulseTrack - Active
+# Privacy Policy for PulseTrack
 
-**Last Updated:** June 2, 2026
+**Last Updated:** August 26, 2026
 
-PulseTrack - Active ("we," "our," or "us") respects your privacy and is committed to protecting it. This Privacy Policy explains how our iOS application, PulseTrack - Active, handles your data. 
+PulseTrack ("we," "our," or "us") respects your privacy. This Privacy Policy explains how the PulseTrack iOS app handles data.
 
-PulseTrack - Active is designed as an **offline-first** application. We believe your health data belongs to you, which is why we do not collect, store, or transmit your personal or health information to any external servers.
+PulseTrack is designed as an **offline-first** app. PulseTrack does not collect, store, or transmit your personal or health information to any PulseTrack-operated server.
 
 ## 1. Information We Access
 
-PulseTrack - Active requests read-only access to specific health and fitness data through Apple's HealthKit API to provide you with insights and a Daily Readiness Score. The data we request access to includes:
+PulseTrack requests **read-only** access to specific health and fitness data through Apple's HealthKit API so it can show a Daily Readiness Score, charts, and widgets on your device. The data we request includes:
 
 *   Active Energy Burned
 *   Apple Exercise Time
@@ -19,45 +19,49 @@ PulseTrack - Active requests read-only access to specific health and fitness dat
 *   Heart Rate Variability (HRV)
 *   Sleep Analysis
 *   Workouts
+*   Activity summaries
 
 ## 2. How We Use Your Information
 
-The data accessed from Apple HealthKit is used **exclusively on your device** for the following purposes:
-*   Calculating your Daily Readiness Score.
-*   Generating historical trends, insights, and charts within the app.
-*   Displaying your daily activity progress on the app's dashboard and home screen widgets.
+HealthKit data is processed **on your device** to:
 
-**We do not write any data back to Apple Health.** PulseTrack - Active operates in a read-only capacity.
+*   Calculate your Daily Readiness Score.
+*   Generate 7-day trends, insights, and charts in the app.
+*   Show activity progress on the dashboard and Home Screen / Lock Screen widgets.
 
-## 3. Data Storage and Security (Offline-First)
+**PulseTrack does not write data to Apple Health.** Access is read-only.
 
-PulseTrack - Active is a completely offline application. 
-*   **No Servers:** We do not operate any backend servers.
-*   **No Accounts:** You do not need to create an account or provide an email address to use the app.
-*   **Local Storage Only:** To provide week-over-week comparisons, PulseTrack - Active saves brief, anonymized daily summaries (e.g., total steps, total exercise minutes, and your readiness score) locally on your device using Apple's standard `UserDefaults`. 
-*   **Complete Control:** If you delete the PulseTrack - Active app from your device, all locally stored summary data associated with the app is permanently deleted.
+Apple may separately sync Health data with iCloud or other Apple services according to your Apple ID and Health settings. PulseTrack does not control that Apple behavior.
+
+## 3. Data Storage (Offline-First)
+
+*   **No PulseTrack servers:** We do not operate backend servers for this app.
+*   **No PulseTrack account:** You do not create an account or provide an email address to use the app.
+*   **On-device summaries:** PulseTrack saves brief daily summaries (for example total steps, exercise minutes, and readiness) in on-device `UserDefaults` for week-over-week comparisons (up to 28 days).
+*   **App Group:** The same summaries needed by widgets are stored in the PulseTrack App Group (`group.AnasAlhumaid.PulseTrack`) on the device so widgets can display the last snapshot.
+*   **Deleting the app:** Removing PulseTrack from the device deletes the app’s local summaries and App Group snapshot.
 
 ## 4. Third-Party Sharing and Tracking
 
-*   **No Data Selling:** We do not sell, rent, or trade your personal or health data.
-*   **No Analytics or Tracking:** PulseTrack - Active does not include any third-party analytics SDKs, advertising frameworks, or tracking software. We do not track your usage behavior across other apps or websites.
+*   **No data selling:** We do not sell, rent, or trade your personal or health data.
+*   **No analytics or ads:** PulseTrack does not include third-party analytics SDKs, advertising frameworks, or tracking software.
 
 ## 5. Apple HealthKit Integration
 
-PulseTrack - Active's use of information received from HealthKit APIs adheres strictly to the Apple App Store Review Guidelines. We will not use or disclose HealthKit data to third parties for advertising, marketing, or other use-based data mining purposes. 
+PulseTrack’s use of HealthKit data follows the App Store Review Guidelines. We do not use or disclose HealthKit data to third parties for advertising, marketing, or data mining.
 
-You can modify or revoke PulseTrack - Active's access to your Health data at any time by going to the **Settings** app on your iPhone, tapping **Health**, selecting **Data Access & Devices**, and choosing **PulseTrack**.
+You can change or revoke PulseTrack’s Health access in the **Settings** app: **Health** → **Data Access & Devices** → **PulseTrack**.
 
 ## 6. Children's Privacy
 
-PulseTrack - Active does not knowingly collect any personal information from children under the age of 13, as no personal information is collected by the app at all.
+PulseTrack does not collect personal information from children under 13, because the app does not collect personal information on PulseTrack servers at all.
 
 ## 7. Changes to This Privacy Policy
 
-We may update this Privacy Policy from time to time. Any changes will be reflected in an updated "Last Updated" date at the top of this policy. Because we do not collect your contact information, we cannot notify you of changes directly; we encourage you to review this policy periodically.
+We may update this policy. The "Last Updated" date will change when we do. Because we do not collect your contact information, we cannot notify you directly; please review this policy periodically.
 
 ## 8. Contact Us
 
-If you have any questions or concerns about this Privacy Policy or how PulseTrack - Active handles your data, please contact us at:
+Questions about this policy or how PulseTrack handles data:
 
 **anas.h.alhumaid@gmail.com**

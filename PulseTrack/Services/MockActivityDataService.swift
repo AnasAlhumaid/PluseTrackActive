@@ -23,6 +23,7 @@ enum ScreenshotExportMode {
 }
 
 final class MockActivityDataService: ActivityDataServicing {
+    var isLiveHealthKit: Bool { false }
     var isHealthDataAvailable: Bool { true }
 
     func requestAuthorization() async throws {}

@@ -134,11 +134,14 @@ struct DashboardView: View {
 
             if viewModel.isLoading {
                 loadingCard
-            } else if let err = viewModel.errorMessage {
-                errorCard(err)
+            } else if let loadError = viewModel.loadError {
+                errorCard(loadError)
             } else {
                 if let warning = viewModel.loadWarning {
                     loadWarningBanner(warning)
+                }
+                if viewModel.showNoSamplesHint {
+                    noSamplesBanner
                 }
                 if viewModel.heartRateAvailability == .unreliable {
                     heartRateNoticeBanner
@@ -220,6 +223,21 @@ struct DashboardView: View {
         .background(compactCardBackground)
     }
 
+    private var noSamplesBanner: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: "heart.text.square")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(SportyTheme.ice)
+            Text(L10n.string("dashboard.no_samples_hint"))
+                .font(.system(size: 11, weight: .medium, design: .rounded))
+                .foregroundStyle(Color.white.opacity(0.75))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(compactCardBackground)
+    }
+
     private func loadWarningBanner(_ message: String) -> some View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: "exclamationmark.triangle.fill")
@@ -247,17 +265,19 @@ struct DashboardView: View {
         .background(compactCardBackground)
     }
 
-    private func errorCard(_ message: String) -> some View {
+    private func errorCard(_ error: DashboardLoadError) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label(L10n.string("dashboard.health_access_needed"), systemImage: "heart.text.square.fill")
+            Label(errorCardTitle(error), systemImage: errorCardIcon(error))
                 .font(.system(size: 15, weight: .heavy, design: .rounded))
                 .foregroundStyle(SportyTheme.orangeBurst)
-            Text(message)
+            Text(errorCardMessage(error))
                 .font(.system(size: 12, weight: .medium, design: .rounded))
                 .foregroundStyle(SportyTheme.textSecondary)
-            Text(L10n.string("dashboard.health_settings_hint"))
-                .font(.system(size: 11, weight: .regular, design: .rounded))
-                .foregroundStyle(Color.white.opacity(0.45))
+            if error == .authorizationFailed {
+                Text(L10n.string("dashboard.health_settings_hint"))
+                    .font(.system(size: 11, weight: .regular, design: .rounded))
+                    .foregroundStyle(Color.white.opacity(0.45))
+            }
             Button { Task { await viewModel.load() } } label: {
                 Text(L10n.string("dashboard.try_again"))
                     .font(.system(size: 13, weight: .bold, design: .rounded))
@@ -270,6 +290,33 @@ struct DashboardView: View {
         }
         .padding(12)
         .background(compactCardBackground)
+    }
+
+    private func errorCardTitle(_ error: DashboardLoadError) -> String {
+        switch error {
+        case .healthUnavailable:
+            return L10n.string("dashboard.health_unavailable_title")
+        case .authorizationFailed:
+            return L10n.string("dashboard.authorization_failed_title")
+        }
+    }
+
+    private func errorCardMessage(_ error: DashboardLoadError) -> String {
+        switch error {
+        case .healthUnavailable:
+            return L10n.string("error.health_unavailable")
+        case .authorizationFailed:
+            return L10n.string("error.authorization_failed")
+        }
+    }
+
+    private func errorCardIcon(_ error: DashboardLoadError) -> String {
+        switch error {
+        case .healthUnavailable:
+            return "heart.slash"
+        case .authorizationFailed:
+            return "heart.text.square.fill"
+        }
     }
 
     // MARK: - Core metrics
@@ -472,7 +519,7 @@ struct DashboardView: View {
                     .foregroundStyle(.white)
                 Spacer()
                 if let sleep = viewModel.analytics.sleep {
-                    Text(String(format: "%.1fh", sleep.hours))
+                    Text(MetricFormatting.sleepHours(sleep.hours))
                         .font(.system(size: 16, weight: .heavy, design: .rounded))
                         .foregroundStyle(SportyTheme.neon)
                 }
@@ -664,7 +711,7 @@ struct DashboardView: View {
             if let sleep = a.sleep {
                 miniStat(
                     title: L10n.string("dashboard.sleep"),
-                    value: String(format: "%.1fh", sleep.hours),
+                    value: MetricFormatting.sleepHours(sleep.hours),
                     subtitle: sleep.qualityNote
                 )
             } else if viewModel.usesIPhoneExperience {
@@ -704,7 +751,7 @@ struct DashboardView: View {
                             baselineChip(L10n.string("baseline.rhr"), "\(hr)")
                         }
                         if let hrv = b.medianHRVms {
-                            baselineChip("HRV", "\(hrv)ms")
+                            baselineChip(L10n.string("baseline.hrv"), MetricFormatting.hrvMilliseconds(hrv))
                         }
                     }
                     .padding(.vertical, 8)
@@ -748,7 +795,9 @@ struct DashboardView: View {
                             Text(item.name)
                                 .font(.system(size: 11, weight: .semibold, design: .rounded))
                                 .foregroundStyle(.white)
-                                .frame(width: 52, alignment: .leading)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.65)
+                                .frame(minWidth: 44, maxWidth: 96, alignment: .leading)
                             GeometryReader { geo in
                                 RoundedRectangle(cornerRadius: 3)
                                     .fill(SportyTheme.neon.opacity(0.85))
@@ -813,7 +862,7 @@ struct DashboardView: View {
                 emptyTrend(L10n.string("trend.no_steps"))
             } else {
                 Chart(viewModel.weeklySteps) { day in
-                    BarMark(x: .value("Day", day.dayStart, unit: .day), y: .value("Steps", day.steps))
+                    BarMark(x: .value(L10n.string("chart.day"), day.dayStart, unit: .day), y: .value(L10n.string("chart.steps"), day.steps))
                         .foregroundStyle(SportyTheme.ice.opacity(0.9))
                         .cornerRadius(3)
                 }
@@ -824,7 +873,7 @@ struct DashboardView: View {
                 emptyTrend(L10n.string("trend.no_exercise"))
             } else {
                 Chart(viewModel.weeklyExercise) { day in
-                    BarMark(x: .value("Day", day.dayStart, unit: .day), y: .value("Min", day.minutes))
+                    BarMark(x: .value(L10n.string("chart.day"), day.dayStart, unit: .day), y: .value(L10n.string("chart.minutes"), day.minutes))
                         .foregroundStyle(SportyTheme.neon.opacity(0.9))
                         .cornerRadius(3)
                 }
@@ -835,7 +884,7 @@ struct DashboardView: View {
                 emptyTrend(heartRateTrendMessage(isHRV: false))
             } else {
                 Chart(viewModel.weeklyRestingHR) { day in
-                    LineMark(x: .value("Day", day.dayStart, unit: .day), y: .value("BPM", day.bpm))
+                    LineMark(x: .value(L10n.string("chart.day"), day.dayStart, unit: .day), y: .value(L10n.string("chart.bpm"), day.bpm))
                         .foregroundStyle(SportyTheme.orangeBurst)
                         .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round))
                 }
@@ -847,7 +896,7 @@ struct DashboardView: View {
                 emptyTrend(heartRateTrendMessage(isHRV: true))
             } else {
                 Chart(viewModel.weeklyHRV) { day in
-                    LineMark(x: .value("Day", day.dayStart, unit: .day), y: .value("ms", day.ms))
+                    LineMark(x: .value(L10n.string("chart.day"), day.dayStart, unit: .day), y: .value(L10n.string("chart.ms"), day.ms))
                         .foregroundStyle(SportyTheme.ice)
                         .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round))
                 }

@@ -18,6 +18,7 @@ struct DashboardRootView: View {
     var body: some View {
         DashboardView(viewModel: viewModel)
             .task {
+                guard !ScreenshotMode.isEnabled, !ScreenshotExportMode.isEnabled else { return }
                 await ActivitySyncCoordinator.shared.setUIApplyHandler { output in
                     viewModel.apply(output)
                 }

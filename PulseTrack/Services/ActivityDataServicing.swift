@@ -8,6 +8,8 @@ import Foundation
 /// Abstraction over HealthKit / activity data for MVVM and testing.
 protocol ActivityDataServicing: AnyObject {
     var isHealthDataAvailable: Bool { get }
+    /// True only for the live HealthKit service. Mocks skip observers and the shared coordinator path.
+    var isLiveHealthKit: Bool { get }
 
     func requestAuthorization() async throws
     func fetchTodayRings() async throws -> RingProgress?

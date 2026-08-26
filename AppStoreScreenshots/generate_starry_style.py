@@ -12,21 +12,21 @@ PHONE_RADIUS = 110
 
 SCREENS = [
     {
-        "line1": "Train Smarter",
-        "line2": "Every Day.",
-        "subtitle": "Readiness, steps, and trends in one view.",
+        "line1": "Your Daily",
+        "line2": "Readiness",
+        "subtitle": "Steps, sleep, and weekly load on your iPhone.",
         "scroll": 0.0,
     },
     {
-        "line1": "Know Your",
-        "line2": "Recovery.",
-        "subtitle": "Sleep, load, and streaks — on your iPhone.",
+        "line1": "Seven-Day",
+        "line2": "Activity Trends",
+        "subtitle": "Charts from Apple Health — private and on device.",
         "scroll": 0.35,
     },
     {
-        "line1": "Track Every",
-        "line2": "Trend.",
-        "subtitle": "Steps, exercise, HR and HRV — 7 days.",
+        "line1": "Readiness on Your",
+        "line2": "Home Screen",
+        "subtitle": "Home Screen and Lock Screen widgets. No account.",
         "scroll": 0.55,
     },
 ]

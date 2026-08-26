@@ -43,42 +43,42 @@ class ScreenCopy:
 
 SCREENS_AR = [
     ScreenCopy(
-        "اعرف جسمك ",
-        "بشكل أفضل",
-        "تتبع الجاهزية، التعافي، معدل ضربات القلب،\nالنوم، والنشاط اليومي في لوحة تحكم واحدة قوية.",
+        "جاهزيتك ",
+        "اليومية",
+        "خطواتك ونومك وحملك الأسبوعي\nعلى جهازك — بدون حساب.",
         0.0,
     ),
     ScreenCopy(
-        "تمرّن ",
-        "بذكاء",
-        "افهم متى تزيد الجهد ومتى يحتاج\nجسمك إلى التعافي.",
+        "خطواتك ونومك ",
+        "وحملك الأسبوعي",
+        "اتجاهات نشاطك خلال 7 أيام\nمن تطبيق الصحة على iPhone.",
         0.28,
     ),
     ScreenCopy(
-        "لوحة ",
-        "صحتك",
-        "النوم، التمارين، الخطوات، والاتجاهات\nعلى مدار 7 أيام — على iPhone.",
+        "جاهزيتك على ",
+        "الشاشة الرئيسية",
+        "خصوصية ومعالجة على جهازك.\nودجت للشاشة الرئيسية وشاشة القفل.",
         0.52,
     ),
 ]
 
 SCREENS_EN = [
     ScreenCopy(
-        "Know Your ",
-        "Body Better",
-        "Track readiness, recovery, heart rate, sleep,\nand daily activity in one powerful dashboard.",
+        "Your Daily ",
+        "Readiness",
+        "Steps, sleep, and weekly load\nprocessed on your iPhone.",
         0.0,
     ),
     ScreenCopy(
-        "Train ",
-        "Smarter",
-        "Understand when to push harder and when\nyour body needs recovery.",
+        "Seven-Day ",
+        "Activity Trends",
+        "Charts from Apple Health —\nno PulseTrack account required.",
         0.28,
     ),
     ScreenCopy(
-        "Your Complete ",
-        "Health Hub",
-        "Sleep, workouts, steps, and 7-day trends\n— built for iPhone.",
+        "Readiness on Your ",
+        "Home Screen",
+        "Private and on device.\nHome Screen and Lock Screen widgets.",
         0.52,
     ),
 ]

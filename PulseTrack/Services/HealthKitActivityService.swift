@@ -9,6 +9,8 @@ import HealthKit
 final class HealthKitActivityService: ActivityDataServicing {
     private let store = HKHealthStore()
 
+    var isLiveHealthKit: Bool { true }
+
     var isHealthDataAvailable: Bool {
         HKHealthStore.isHealthDataAvailable()
     }
@@ -42,7 +44,9 @@ final class HealthKitActivityService: ActivityDataServicing {
                     return
                 }
                 if !success {
-                    continuation.resume(throwing: ActivityServiceError.authorizationDenied)
+                    // success == false is a request failure, not proof the user denied
+                    // individual read types (Apple does not disclose per-type reads).
+                    continuation.resume(throwing: ActivityServiceError.authorizationRequestFailed)
                     return
                 }
                 continuation.resume()
@@ -582,16 +586,16 @@ final class HealthKitActivityService: ActivityDataServicing {
     }
 }
 
-enum ActivityServiceError: LocalizedError {
+enum ActivityServiceError: LocalizedError, Equatable {
     case healthKitNotAvailable
-    case authorizationDenied
+    case authorizationRequestFailed
 
     var errorDescription: String? {
         switch self {
         case .healthKitNotAvailable:
             return L10n.string("error.health_unavailable")
-        case .authorizationDenied:
-            return L10n.string("error.health_denied")
+        case .authorizationRequestFailed:
+            return L10n.string("error.authorization_failed")
         }
     }
 }

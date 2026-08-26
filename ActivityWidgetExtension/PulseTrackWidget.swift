@@ -42,7 +42,7 @@ private enum Keys {
     static let updatedAt = "widget.updatedAt"
 }
 
-private let suiteName = "group.AnasAlhumaid.PulseTrack"
+private let suiteName = SharedAppGroup.suiteName
 
 struct PulseTrackWidget: Widget {
     let kind: String = "PulseTrackWidget"
@@ -92,6 +92,7 @@ struct Provider: AppIntentTimelineProvider {
             distanceKm: 5.2,
             exerciseMinutesToday: 36,
             updatedAt: Date(),
+            isPlaceholder: false,
             configuration: configuration
         )
     }
@@ -114,6 +115,7 @@ struct Provider: AppIntentTimelineProvider {
             distanceKm: snap.distanceKm,
             exerciseMinutesToday: snap.exerciseMinutesToday,
             updatedAt: snap.updatedAt,
+            isPlaceholder: snap.isPlaceholder,
             configuration: configuration
         )
     }
@@ -135,6 +137,7 @@ struct Entry: TimelineEntry {
     let distanceKm: Double?
     let exerciseMinutesToday: Double
     let updatedAt: Date?
+    let isPlaceholder: Bool
     let configuration: PulseTrackWidgetIntent
 }
 
@@ -151,6 +154,13 @@ struct PulseTrackWidgetEntryView: View {
         WidgetLayoutDensity.make(blockCount: config.enabledBlockCount, isMedium: isMedium)
     }
 
+    private var resolvedLayoutDirection: LayoutDirection {
+        guard let code = Locale.current.language.languageCode?.identifier else {
+            return .leftToRight
+        }
+        return Locale.characterDirection(forLanguage: code) == .rightToLeft ? .rightToLeft : .leftToRight
+    }
+
     var body: some View {
         Group {
             if !config.hasVisibleContent {
@@ -161,6 +171,7 @@ struct PulseTrackWidgetEntryView: View {
                 smallLayout
             }
         }
+        .environment(\.layoutDirection, resolvedLayoutDirection)
     }
 
     private var emptyConfigurationLayout: some View {
@@ -284,7 +295,7 @@ struct PulseTrackWidgetEntryView: View {
     }
 
     private var widgetSyncFooter: some View {
-        Text(WidgetSyncFormatter.label(updatedAt: entry.updatedAt))
+        Text(WidgetSyncFormatter.label(updatedAt: entry.updatedAt, isPlaceholder: entry.isPlaceholder))
             .font(.system(size: max(density.captionSize - 1, 7), weight: .medium, design: .rounded))
             .foregroundStyle(.white.opacity(0.38))
             .lineLimit(1)

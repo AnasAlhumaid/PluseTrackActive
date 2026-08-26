@@ -14,9 +14,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
 
         BackgroundRefreshScheduler.register()
         BackgroundRefreshScheduler.scheduleNextRefresh()
-        Task {
-            await ActivitySyncCoordinator.shared.startHealthKitObservers()
-        }
+        // HealthKit observers start only after the read-only authorization
+        // request has completed (see DashboardViewModel.load).
         return true
     }
 

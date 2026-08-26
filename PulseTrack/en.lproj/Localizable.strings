@@ -4,6 +4,9 @@
 "dashboard.offline" = "On-device · offline";
 "dashboard.loading" = "Loading Health data…";
 "dashboard.health_access_needed" = "Health access needed";
+"dashboard.health_unavailable_title" = "Health isn’t available";
+"dashboard.authorization_failed_title" = "Couldn’t connect to Health";
+"dashboard.no_samples_hint" = "No Health samples yet. Use your iPhone for steps or wear Apple Watch, then refresh. Empty charts don’t always mean access was denied.";
 "dashboard.health_settings_hint" = "Enable Activity, Exercise, Steps, Resting HR, HRV, Sleep, and Distance in Settings ▸ Privacy ▸ Health ▸ PulseTrack.";
 "dashboard.try_again" = "Try again";
 "dashboard.ready" = "READY";
@@ -29,6 +32,14 @@
 "baseline.steps" = "Steps";
 "baseline.ex_min" = "Ex min";
 "baseline.rhr" = "RHR";
+"baseline.hrv" = "HRV";
+"baseline.hrv_value" = "%d ms";
+"sleep.hours_short" = "%.1f h";
+"chart.day" = "Day";
+"chart.steps" = "Steps";
+"chart.minutes" = "Minutes";
+"chart.bpm" = "BPM";
+"chart.ms" = "ms";
 "dashboard.workouts_7d_title" = "Workouts · 7d";
 "highlight.best_steps" = "Best steps";
 "highlight.lowest_rhr" = "Lowest RHR";
@@ -179,6 +190,7 @@
 /* Errors & warnings */
 "error.health_unavailable" = "Health data is not available on this device.";
 "error.health_denied" = "Health access was not granted.";
+"error.authorization_failed" = "Apple Health authorization couldn’t be completed. Try again, or enable categories in Settings ▸ Privacy ▸ Health ▸ PulseTrack.";
 "category.activity_rings" = "Activity rings";
 "category.exercise_history" = "Exercise history";
 "category.recovery" = "Recovery (HR / HRV)";
@@ -237,7 +249,6 @@
 "widget.ring.move_desc" = "Move goal";
 "widget.ring.ex_desc" = "Exercise min";
 "widget.ring.stand_desc" = "Stand hours";
-"dashboard.no_sleep" = "No sleep logged";
 
 /* Widget preview */
 "preview.title" = "Widget Preview";

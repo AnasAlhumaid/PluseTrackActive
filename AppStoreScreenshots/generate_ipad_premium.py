@@ -9,21 +9,21 @@ SCREENSHOT_RADIUS = 30 # Less radius for iPad compared to iPhone
 SCREENS = [
     {
         "img": "/Users/anashamad/Library/Application Support/Cursor/User/workspaceStorage/empty-window/images/Simulator Screenshot - iPad Air 13-inch (M4) - 2026-06-02 at 08.13.09-df035e6b-58ee-49a4-834e-9afb1d26753e.png",
-        "hl_white": "Your Health, ",
-        "hl_accent": "One Dashboard",
-        "subtitle": "Track readiness, recovery, sleep, heart rate, activity\nand trends from a single view."
+        "hl_white": "Your Daily ",
+        "hl_accent": "Readiness",
+        "subtitle": "Steps, sleep, and weekly load\nfrom Apple Health on your device."
     },
     {
         "img": "/Users/anashamad/Library/Application Support/Cursor/User/workspaceStorage/empty-window/images/Simulator Screenshot - iPad Air 13-inch (M4) - 2026-06-02 at 08.13.30-8d0ba1b8-34d3-4585-a708-58e4431ee9b6.png",
-        "hl_white": "Train Based on ",
-        "hl_accent": "Recovery",
-        "subtitle": "Understand how your body responds to workouts\nand make smarter training decisions."
+        "hl_white": "Seven-Day ",
+        "hl_accent": "Activity Trends",
+        "subtitle": "Charts for steps and exercise.\nPrivate and on device."
     },
     {
         "img": "/Users/anashamad/Library/Application Support/Cursor/User/workspaceStorage/empty-window/images/Simulator Screenshot - iPad Air 13-inch (M4) - 2026-06-02 at 08.13.09-df035e6b-58ee-49a4-834e-9afb1d26753e.png", # Using same screenshot for 3rd as only 2 were uploaded
-        "hl_white": "See the ",
-        "hl_accent": "Bigger Picture",
-        "subtitle": "Visualize sleep, activity, exercise, calories, steps\nand long-term health insights."
+        "hl_white": "Readiness on Your ",
+        "hl_accent": "Home Screen",
+        "subtitle": "Home Screen and Lock Screen widgets.\nNo PulseTrack account."
     }
 ]
 

@@ -11,9 +11,9 @@ FRAME_X, FRAME_Y = (W - FRAME_W) // 2, 520
 RADIUS = 90
 
 CONFIGS = [
-    ("TRAIN SMART", "Daily readiness at a glance", 0.0),
-    ("DEEP INSIGHTS", "Load, sleep, and streaks", 0.32),
-    ("TRACK TRENDS", "Steps, exercise, HR & HRV", 0.55),
+    ("YOUR DAILY READINESS", "Steps, sleep, and weekly load", 0.0),
+    ("SEVEN-DAY TRENDS", "Activity charts from Apple Health", 0.32),
+    ("PRIVATE AND ON DEVICE", "Home Screen and Lock Screen widgets", 0.55),
 ]
 
 
