@@ -25,6 +25,11 @@ enum ScreenshotExportMode {
 final class MockActivityDataService: ActivityDataServicing {
     var isLiveHealthKit: Bool { false }
     var isHealthDataAvailable: Bool { true }
+    var scenario: MockReadinessScenario
+
+    init(scenario: MockReadinessScenario = .fromLaunchArguments) {
+        self.scenario = scenario
+    }
 
     func requestAuthorization() async throws {}
 
@@ -48,13 +53,18 @@ final class MockActivityDataService: ActivityDataServicing {
     }
 
     func fetchRecoverySignals() async throws -> RecoverySignals {
-        RecoverySignals(
-            restingHRBPM: 58,
-            restingHRBaseline: 61,
-            hrvSDNNms: 56,
-            hrvBaseline: 49,
-            heartRateAvailability: .watchBacked
-        )
+        switch scenario {
+        case .watchHighConfidence:
+            return RecoverySignals(
+                restingHRBPM: 56,
+                restingHRBaseline: 58,
+                hrvSDNNms: 55,
+                hrvBaseline: 50,
+                heartRateAvailability: .watchBacked
+            )
+        case .iPhoneHighConfidence, .missingData:
+            return .empty
+        }
     }
 
     func workoutCountLast7Days() async throws -> Int { 4 }
@@ -75,7 +85,7 @@ final class MockActivityDataService: ActivityDataServicing {
     }
 
     func fetchLastNightSleep() async throws -> SleepSummary? {
-        SleepSummary(hours: 7.4, qualityNote: L10n.string("sleep.solid"))
+        MockReadinessData.sleepSummary(scenario: scenario)
     }
 
     func fetchWorkoutBreakdownLast7Days() async throws -> [WorkoutTypeCount] {
@@ -88,7 +98,13 @@ final class MockActivityDataService: ActivityDataServicing {
 
     func fetchTodayWalkingDistanceKm() async throws -> Double? { 5.8 }
 
-    func appleWatchContributedStepsToday() async throws -> Bool { true }
+    func appleWatchContributedStepsToday() async throws -> Bool {
+        scenario == .watchHighConfidence
+    }
+
+    func fetchReadinessHistoryInputs() async throws -> ReadinessHistoryBundle {
+        MockReadinessData.bundle(scenario: scenario)
+    }
 
     private func dayStarts() -> [Date] {
         let calendar = Calendar.current

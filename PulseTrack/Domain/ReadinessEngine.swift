@@ -5,6 +5,8 @@
 
 import Foundation
 
+/// Legacy V1 formula retained for characterization and migration tests only.
+/// Production scoring uses `ReadinessEngineV2`.
 enum ReadinessEngine {
     static func compute(
         rings: RingProgress?,

@@ -55,18 +55,13 @@
 		D86744722FB140C500E323CE /* PulseTrackUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PulseTrackUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D86744B02FB140C500E323CE /* ActivityWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ActivityWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D86744B72FB140C500E323CE /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
-		D86747012FB2000000E323CE /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Version.xcconfig; sourceTree = "<group>"; };
+		D86747012FB2000000E323CE /* Config/Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Version.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		D867445C2FB140C400E323CE /* PulseTrack */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = PulseTrack;
-			sourceTree = "<group>";
-		};
-		D86747002FB2000000E323CE /* Shared */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Shared;
 			sourceTree = "<group>";
 		};
 		D867446B2FB140C500E323CE /* PulseTrackTests */ = {
@@ -82,6 +77,11 @@
 		D86744B12FB140C500E323CE /* ActivityWidgetExtension */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = ActivityWidgetExtension;
+			sourceTree = "<group>";
+		};
+		D86747002FB2000000E323CE /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -122,7 +122,7 @@
 		D86744512FB140C400E323CE = {
 			isa = PBXGroup;
 			children = (
-				D86747012FB2000000E323CE /* Version.xcconfig */,
+				D86747012FB2000000E323CE /* Config/Version.xcconfig */,
 				D867445C2FB140C400E323CE /* PulseTrack */,
 				D86747002FB2000000E323CE /* Shared */,
 				D86744B12FB140C500E323CE /* ActivityWidgetExtension */,
@@ -381,11 +381,9 @@
 /* Begin XCBuildConfiguration section */
 		D867447A2FB140C500E323CE /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D86747012FB2000000E323CE /* Version.xcconfig */;
+			baseConfigurationReference = D86747012FB2000000E323CE /* Config/Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CURRENT_PROJECT_VERSION = 3;
-				MARKETING_VERSION = 1.1;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -416,6 +414,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = NQUCPJVZ5U;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -436,6 +435,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -446,11 +446,9 @@
 		};
 		D867447B2FB140C500E323CE /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D86747012FB2000000E323CE /* Version.xcconfig */;
+			baseConfigurationReference = D86747012FB2000000E323CE /* Config/Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CURRENT_PROJECT_VERSION = 3;
-				MARKETING_VERSION = 1.1;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -481,6 +479,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = NQUCPJVZ5U;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -495,6 +494,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;

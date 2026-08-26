@@ -22,7 +22,11 @@ enum WidgetDataStore {
         workoutsLast7: Int,
         distanceKm: Double?,
         exerciseMinutesToday: Double,
-        usesIPhoneMode: Bool
+        usesIPhoneMode: Bool,
+        readinessScoreV2: Int? = nil,
+        algorithmVersion: Int? = nil,
+        confidenceKey: String? = nil,
+        hasReadinessScore: Bool? = nil
     ) {
         let snapshot = PersistedWidgetSnapshot(
             schemaVersion: PersistedWidgetSnapshot.currentSchemaVersion,
@@ -41,7 +45,11 @@ enum WidgetDataStore {
             workoutsLast7: workoutsLast7,
             distanceKm: distanceKm,
             exerciseMinutesToday: exerciseMinutesToday,
-            updatedAt: Date().timeIntervalSince1970
+            updatedAt: Date().timeIntervalSince1970,
+            readinessScoreV2: readinessScoreV2,
+            algorithmVersion: algorithmVersion,
+            confidenceKey: confidenceKey,
+            hasReadinessScore: hasReadinessScore
         )
         WidgetSnapshotStore.save(snapshot)
         WidgetCenter.shared.reloadTimelines(ofKind: "PulseTrackWidget")

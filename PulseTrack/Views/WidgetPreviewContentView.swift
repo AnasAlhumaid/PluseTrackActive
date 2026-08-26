@@ -56,7 +56,7 @@ struct WidgetPreviewContentView: View {
             }
 
             if options.showReadiness {
-                Text("\(max(data.readiness, 0))")
+                Text(data.readiness.map { "\($0)" } ?? "--")
                     .font(.system(size: density.readinessSize, weight: .heavy, design: .rounded))
                     .foregroundStyle(.white)
                     .minimumScaleFactor(0.7)
@@ -101,7 +101,7 @@ struct WidgetPreviewContentView: View {
                 VStack(alignment: .leading, spacing: density.rowSpacing) {
                     PreviewBrandRow(isMedium: true)
                     if options.showReadiness {
-                        Text("\(max(data.readiness, 0))")
+                        Text(data.readiness.map { "\($0)" } ?? "--")
                             .font(.system(size: density.readinessSize, weight: .heavy, design: .rounded))
                             .foregroundStyle(.white)
                         Text(L10n.string("widget.readiness"))

@@ -20,13 +20,27 @@ struct DailyStepCount: Identifiable, Equatable {
 struct DailyRestingHR: Identifiable, Equatable {
     let dayStart: Date
     let bpm: Double
+    let asOf: Date
     var id: Date { dayStart }
+
+    init(dayStart: Date, bpm: Double, asOf: Date? = nil) {
+        self.dayStart = dayStart
+        self.bpm = bpm
+        self.asOf = asOf ?? dayStart
+    }
 }
 
 struct DailyHRV: Identifiable, Equatable {
     let dayStart: Date
     let ms: Double
+    let asOf: Date
     var id: Date { dayStart }
+
+    init(dayStart: Date, ms: Double, asOf: Date? = nil) {
+        self.dayStart = dayStart
+        self.ms = ms
+        self.asOf = asOf ?? dayStart
+    }
 }
 
 enum StepDataOrigin: Equatable {
@@ -98,6 +112,15 @@ struct ReadinessFactor: Equatable, Identifiable {
 struct SleepSummary: Equatable {
     let hours: Double
     let qualityNote: String
+    let start: Date?
+    let end: Date?
+
+    init(hours: Double, qualityNote: String, start: Date? = nil, end: Date? = nil) {
+        self.hours = hours
+        self.qualityNote = qualityNote
+        self.start = start
+        self.end = end
+    }
 }
 
 struct WorkoutTypeCount: Identifiable, Equatable {
@@ -163,5 +186,35 @@ struct DailySnapshot: Codable, Equatable {
     let dayKey: String
     let steps: Int
     let exerciseMinutes: Double
-    let readiness: Int
+    /// Nil when V2 confidence is unavailable. Legacy V1 entries always have a score.
+    let readiness: Int?
+    /// Missing in stored V1 JSON; decode defaults to 1.
+    let algorithmVersion: Int
+    let calculationIdentity: String?
+
+    init(
+        dayKey: String,
+        steps: Int,
+        exerciseMinutes: Double,
+        readiness: Int?,
+        algorithmVersion: Int = 1,
+        calculationIdentity: String? = nil
+    ) {
+        self.dayKey = dayKey
+        self.steps = steps
+        self.exerciseMinutes = exerciseMinutes
+        self.readiness = readiness
+        self.algorithmVersion = algorithmVersion
+        self.calculationIdentity = calculationIdentity
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        dayKey = try container.decode(String.self, forKey: .dayKey)
+        steps = try container.decode(Int.self, forKey: .steps)
+        exerciseMinutes = try container.decode(Double.self, forKey: .exerciseMinutes)
+        readiness = try container.decodeIfPresent(Int.self, forKey: .readiness)
+        algorithmVersion = try container.decodeIfPresent(Int.self, forKey: .algorithmVersion) ?? 1
+        calculationIdentity = try container.decodeIfPresent(String.self, forKey: .calculationIdentity)
+    }
 }

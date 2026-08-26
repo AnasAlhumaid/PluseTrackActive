@@ -6,6 +6,12 @@
 "widget.ring.ex" = "Ex";
 "widget.ring.stand" = "Stand";
 "readiness.solid" = "Solid training mode";
+"readiness.v2.tier.good" = "Good readiness";
+"readiness.v2.tier.unavailable" = "More data needed";
+"readiness.v2.confidence.high" = "High confidence";
+"readiness.v2.confidence.medium" = "Medium confidence";
+"readiness.v2.confidence.low" = "Low confidence";
+"readiness.v2.confidence.unavailable" = "More data needed";
 "app.name" = "PulseTrack";
 "widget.config.title" = "PulseTrack Widget";
 "widget.config.description" = "Choose what to show on your widget.";
@@ -59,6 +65,7 @@
 "lock_widget.description" = "Readiness score and steps on your Lock Screen.";
 "lock_widget.ready" = "Ready";
 "lock_widget.inline" = "%d ready · %d steps";
+"lock_widget.inline_unavailable" = "-- ready · %d steps";
 "lock_widget.inline_steps" = "%d / %d steps · %d ready";
 "lock_widget.rect_steps" = "%d / %d steps · %d ready";
 "iphone.steps.short" = "Steps";

@@ -163,10 +163,13 @@ struct ActivityRefreshPipelineTests {
         #expect(output?.todaySteps == 0)
         #expect(output?.loadWarning == nil)
         #expect(output?.readiness.usesIPhoneMode == true)
+        #expect(output?.readiness.score == nil)
+        #expect(output?.readiness.algorithmVersion == 2)
+        #expect(output?.readiness.confidence == .unavailable)
     }
 }
 
-struct ReadinessEngineCharacterizationTests {
+struct ReadinessEngineV1CharacterizationTests {
     @Test func baseScoreUnchangedWithoutInputs() {
         let result = ReadinessEngine.compute(
             rings: nil,

@@ -26,4 +26,7 @@ protocol ActivityDataServicing: AnyObject {
 
     /// `true` if any step sample **today** is attributed to Apple Watch (source/device).
     func appleWatchContributedStepsToday() async throws -> Bool
+
+    /// Completed-day history for V2 readiness. Must not require today's rings or workouts.
+    func fetchReadinessHistoryInputs() async throws -> ReadinessHistoryBundle
 }

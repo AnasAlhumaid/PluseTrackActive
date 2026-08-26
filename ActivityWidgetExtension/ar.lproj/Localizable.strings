@@ -6,6 +6,12 @@
 "widget.ring.ex" = "تمرين";
 "widget.ring.stand" = "وقوف";
 "readiness.solid" = "يومك مناسب للتمرين";
+"readiness.v2.tier.good" = "جاهزية جيدة";
+"readiness.v2.tier.unavailable" = "نحتاج بيانات أكثر";
+"readiness.v2.confidence.high" = "ثقة عالية بالبيانات";
+"readiness.v2.confidence.medium" = "ثقة متوسطة بالبيانات";
+"readiness.v2.confidence.low" = "ثقة منخفضة بالبيانات";
+"readiness.v2.confidence.unavailable" = "نحتاج بيانات أكثر";
 "app.name" = "PulseTrack";
 "widget.config.title" = "ودجت PulseTrack";
 "widget.config.description" = "اختر ما تريد ظهوره في الودجت";
@@ -59,6 +65,7 @@
 "lock_widget.description" = "درجة الجاهزية وخطواتك على شاشة القفل.";
 "lock_widget.ready" = "جاهز";
 "lock_widget.inline" = "%d جاهز · %d خطوة";
+"lock_widget.inline_unavailable" = "-- جاهز · %d خطوة";
 "lock_widget.inline_steps" = "%d / %d خطوة · %d جاهز";
 "lock_widget.rect_steps" = "%d / %d خطوة · %d جاهز";
 "iphone.steps.short" = "خطوات";

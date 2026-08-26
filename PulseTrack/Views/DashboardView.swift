@@ -118,7 +118,11 @@ struct DashboardView: View {
             Task { await viewModel.refreshIfStale() }
         }
         .sheet(item: $explainTopic) { topic in
-            MetricExplainSheet(topic: topic)
+            if topic == .readiness {
+                ReadinessBreakdownSheet(result: viewModel.readinessV2)
+            } else {
+                MetricExplainSheet(topic: topic)
+            }
         }
         .onChange(of: viewModel.usesIPhoneExperience) { _, usesIPhone in
             if usesIPhone, trendTab == .hr || trendTab == .hrv {
@@ -147,8 +151,8 @@ struct DashboardView: View {
                     heartRateNoticeBanner
                 }
                 readinessCard
+                todayActivityNote
                 if viewModel.usesIPhoneExperience {
-                    readinessFactorsStrip
                     stepGoalCard
                     sleepRecoveryCard
                 }
@@ -331,7 +335,7 @@ struct DashboardView: View {
                         .stroke(Color.white.opacity(0.08), lineWidth: 10)
                         .frame(width: 88, height: 88)
                     Circle()
-                        .trim(from: 0, to: CGFloat(viewModel.readinessScore) / 100)
+                        .trim(from: 0, to: CGFloat(viewModel.readinessScore ?? 0) / 100)
                         .stroke(
                             AngularGradient(
                                 colors: [SportyTheme.neon, SportyTheme.ice, SportyTheme.neon],
@@ -342,9 +346,11 @@ struct DashboardView: View {
                         .rotationEffect(.degrees(-90))
                         .frame(width: 88, height: 88)
                     VStack(spacing: 0) {
-                        Text("\(viewModel.readinessScore)")
-                            .font(.system(size: 28, weight: .heavy, design: .rounded))
+                        Text(ReadinessPresentation.scoreText(viewModel.readinessScore))
+                            .font(.system(size: viewModel.readinessScore == nil ? 22 : 28, weight: .heavy, design: .rounded))
                             .foregroundStyle(.white)
+                            .minimumScaleFactor(0.7)
+                            .lineLimit(1)
                         Text(L10n.string("dashboard.ready"))
                             .font(.system(size: 9, weight: .heavy, design: .rounded))
                             .foregroundStyle(SportyTheme.textSecondary)
@@ -358,13 +364,23 @@ struct DashboardView: View {
                         .foregroundStyle(.white)
                         .lineLimit(2)
                         .accessibilityIdentifier("readiness.headline")
+                    if !viewModel.readinessConfidenceLabel.isEmpty {
+                        Text(viewModel.readinessConfidenceLabel)
+                            .font(.system(size: 10, weight: .heavy, design: .rounded))
+                            .foregroundStyle(SportyTheme.ice)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(SportyTheme.ice.opacity(0.14))
+                            .clipShape(Capsule())
+                            .accessibilityIdentifier("readiness.confidence")
+                    }
                     Text(viewModel.readinessDetail)
                         .font(.system(size: 11, weight: .medium, design: .rounded))
                         .foregroundStyle(SportyTheme.textSecondary)
                         .lineLimit(3)
-                    Text(L10n.format("dashboard.workouts_7d", viewModel.workoutsLast7))
-                        .font(.system(size: 10, weight: .semibold, design: .rounded))
-                        .foregroundStyle(SportyTheme.ice.opacity(0.85))
+                    Text(L10n.string("readiness.v2.why"))
+                        .font(.system(size: 11, weight: .heavy, design: .rounded))
+                        .foregroundStyle(SportyTheme.neon)
                 }
                 Spacer(minLength: 0)
             }
@@ -375,60 +391,22 @@ struct DashboardView: View {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityHint(L10n.string("explain.tap_hint"))
+        .accessibilityLabel(
+            ReadinessPresentation.accessibilityLabel(
+                score: viewModel.readinessScore,
+                headline: viewModel.readinessHeadline,
+                confidence: viewModel.readinessConfidenceLabel
+            )
+        )
+        .accessibilityHint(L10n.string("readiness.v2.why"))
     }
 
-    private var readinessFactorsStrip: some View {
-        Group {
-            if !viewModel.readinessFactors.isEmpty {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(L10n.string("iphone.factors.title"))
-                        .font(.system(size: 11, weight: .heavy, design: .rounded))
-                        .foregroundStyle(SportyTheme.textSecondary)
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 6) {
-                            ForEach(viewModel.readinessFactors) { factor in
-                                readinessFactorChip(factor)
-                            }
-                        }
-                    }
-                }
-                .padding(10)
-                .background(compactCardBackground)
-            }
-        }
-    }
-
-    private func readinessFactorChip(_ factor: ReadinessFactor) -> some View {
-        HStack(spacing: 4) {
-            Image(systemName: factorIcon(for: factor.tone))
-                .font(.system(size: 9, weight: .bold))
-            Text(factor.label)
-                .font(.system(size: 10, weight: .semibold, design: .rounded))
-                .lineLimit(2)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .foregroundStyle(factorColor(for: factor.tone))
-        .padding(.horizontal, 8)
-        .padding(.vertical, 6)
-        .background(factorColor(for: factor.tone).opacity(0.12))
-        .clipShape(Capsule())
-    }
-
-    private func factorIcon(for tone: ReadinessFactorTone) -> String {
-        switch tone {
-        case .positive: return "arrow.up"
-        case .neutral: return "minus"
-        case .negative: return "arrow.down"
-        }
-    }
-
-    private func factorColor(for tone: ReadinessFactorTone) -> Color {
-        switch tone {
-        case .positive: return SportyTheme.neon
-        case .neutral: return SportyTheme.ice
-        case .negative: return SportyTheme.orangeBurst
-        }
+    private var todayActivityNote: some View {
+        Text(L10n.string("readiness.v2.today_activity_note"))
+            .font(.system(size: 11, weight: .medium, design: .rounded))
+            .foregroundStyle(SportyTheme.textSecondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 4)
     }
 
     private var stepGoalCard: some View {

@@ -6,7 +6,7 @@
 import Foundation
 
 struct WidgetPreviewData: Equatable {
-    let readiness: Int
+    let readiness: Int?
     let headline: String
     let move: Double
     let exercise: Double

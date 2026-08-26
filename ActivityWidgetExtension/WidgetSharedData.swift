@@ -7,7 +7,11 @@ import Foundation
 
 struct WidgetSharedSnapshot {
     let readiness: Int
+    let readinessText: String
     let headline: String
+    let confidenceKey: String?
+    let algorithmVersion: Int?
+    let hasReadinessScore: Bool
     let move: Double
     let exercise: Double
     let stand: Double
@@ -29,7 +33,11 @@ struct WidgetSharedSnapshot {
         let persisted = WidgetSnapshotStore.load(defaults: defaults)
         return WidgetSharedSnapshot(
             readiness: persisted.readiness,
+            readinessText: persisted.displayedReadinessText,
             headline: persisted.headline,
+            confidenceKey: persisted.displayedConfidenceKey,
+            algorithmVersion: persisted.algorithmVersion,
+            hasReadinessScore: persisted.displayedReadinessScore != nil,
             move: persisted.moveProgress,
             exercise: persisted.exerciseProgress,
             stand: persisted.standProgress,

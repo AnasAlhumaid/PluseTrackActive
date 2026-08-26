@@ -31,6 +31,7 @@ final class ConfigurableActivityDataService: ActivityDataServicing, @unchecked S
     var failSleep = false
     var failWorkoutTypes = false
     var failDistance = false
+    var failReadinessHistory = false
 
     var rings: RingProgress?
     var weeklyExercise: [DailyExerciseMinutes] = []
@@ -43,6 +44,7 @@ final class ConfigurableActivityDataService: ActivityDataServicing, @unchecked S
     var workoutBreakdown: [WorkoutTypeCount] = []
     var distanceKm: Double?
     var watchStepsToday = false
+    var readinessHistory = ReadinessHistoryBundle.empty
 
     func requestAuthorization() async throws {
         if let authorizationError { throw authorizationError }
@@ -101,6 +103,11 @@ final class ConfigurableActivityDataService: ActivityDataServicing, @unchecked S
 
     func appleWatchContributedStepsToday() async throws -> Bool {
         watchStepsToday
+    }
+
+    func fetchReadinessHistoryInputs() async throws -> ReadinessHistoryBundle {
+        if failReadinessHistory { throw TestActivityError.categoryFailed }
+        return readinessHistory
     }
 
     func seedTodaySteps(_ steps: Double) {

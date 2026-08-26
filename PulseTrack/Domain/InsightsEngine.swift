@@ -186,6 +186,8 @@ enum InsightsEngine {
             }
         }
         let priorWeek = history.filter { $0.dayKey != LocalHistoryStore.dayKey() }
+        // Steps and exercise summaries remain comparable across algorithm versions.
+        // Readiness scores must use ReadinessHistoryPolicy.readinessComparableSnapshots.
         if priorWeek.count >= 3 {
             let avgPast = priorWeek.map(\.steps).reduce(0, +) / priorWeek.count
             if avgPast > 0 {

@@ -293,43 +293,19 @@ final class HealthKitActivityService: ActivityDataServicing {
     }
 
     func fetchLastNightSleep() async throws -> SleepSummary? {
-        let sleepType = HKObjectType.categoryType(forIdentifier: .sleepAnalysis)!
-        let calendar = Calendar.current
-        let end = Date()
-        guard let start = calendar.date(byAdding: .hour, value: -20, to: end) else { return nil }
-        let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
-
-        return try await withCheckedThrowingContinuation { continuation in
-            let query = HKSampleQuery(sampleType: sleepType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { _, samples, error in
-                if let error {
-                    continuation.resume(throwing: error)
-                    return
-                }
-                guard let cats = samples as? [HKCategorySample], !cats.isEmpty else {
-                    continuation.resume(returning: nil)
-                    return
-                }
-                var asleepSeconds: TimeInterval = 0
-                for s in cats {
-                    guard Self.isAsleep(s.value) else { continue }
-                    asleepSeconds += s.endDate.timeIntervalSince(s.startDate)
-                }
-                guard asleepSeconds > 60 else {
-                    continuation.resume(returning: nil)
-                    return
-                }
-                let hours = asleepSeconds / 3600
-                let note: String
-                switch hours {
-                case 7.5...: note = L10n.string("sleep.solid")
-                case 6..<7.5: note = L10n.string("sleep.adequate")
-                case 5..<6: note = L10n.string("sleep.below_optimal")
-                default: note = L10n.string("sleep.very_short")
-                }
-                continuation.resume(returning: SleepSummary(hours: hours, qualityNote: note))
-            }
-            self.store.execute(query)
+        let nights = try await fetchSleepNights(lookbackDays: 16)
+        guard let current = SleepIntervalMath.currentNight(in: nights, now: Date()) else {
+            return nil
         }
+        let hours = current.asleepHours
+        let note: String
+        switch hours {
+        case 7.5...: note = L10n.string("sleep.solid")
+        case 6..<7.5: note = L10n.string("sleep.adequate")
+        case 5..<6: note = L10n.string("sleep.below_optimal")
+        default: note = L10n.string("sleep.very_short")
+        }
+        return SleepSummary(hours: hours, qualityNote: note, start: current.start, end: current.end)
     }
 
     func fetchWorkoutBreakdownLast7Days() async throws -> [WorkoutTypeCount] {
@@ -405,6 +381,185 @@ final class HealthKitActivityService: ActivityDataServicing {
                 }
                 let watch = quantitySamples.contains { Self.isAppleWatchAttributedStepSample($0) }
                 continuation.resume(returning: watch)
+            }
+            self.store.execute(query)
+        }
+    }
+
+    func fetchReadinessHistoryInputs() async throws -> ReadinessHistoryBundle {
+        async let nights = fetchSleepNights(lookbackDays: 16)
+        async let hrv = fetchWatchDailyHRVMedians(days: 29)
+        async let rhr = fetchWatchDailyRHRMedians(days: 29)
+        async let steps = fetchDailySteps(days: 29)
+        async let exercise = fetchDailyExercise(days: 29)
+        let (sleepNights, dailyHRV, dailyRHR, dailySteps, dailyExercise) = try await (nights, hrv, rhr, steps, exercise)
+        return ReadinessHistoryBundle(
+            sleepNights: sleepNights,
+            dailyHRV: dailyHRV,
+            dailyRHR: dailyRHR,
+            dailySteps: dailySteps,
+            dailyExercise: dailyExercise,
+            containsWatchHeartSamples: !dailyHRV.isEmpty || !dailyRHR.isEmpty
+        )
+    }
+
+    private func fetchDailySteps(days: Int) async throws -> [DailyStepCount] {
+        let stepType = HKQuantityType.quantityType(forIdentifier: .stepCount)!
+        let calendar = Calendar.current
+        let end = calendar.startOfDay(for: Date())
+        guard let start = calendar.date(byAdding: .day, value: -(days - 1), to: end) else { return [] }
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: Date(), options: [])
+
+        return try await withCheckedThrowingContinuation { continuation in
+            var interval = DateComponents()
+            interval.day = 1
+            let query = HKStatisticsCollectionQuery(
+                quantityType: stepType,
+                quantitySamplePredicate: predicate,
+                options: .cumulativeSum,
+                anchorDate: start,
+                intervalComponents: interval
+            )
+            query.initialResultsHandler = { _, collection, error in
+                if let error {
+                    continuation.resume(throwing: error)
+                    return
+                }
+                guard let collection else {
+                    continuation.resume(returning: [])
+                    return
+                }
+                var daysOut: [DailyStepCount] = []
+                collection.enumerateStatistics(from: start, to: Date()) { stats, _ in
+                    let steps = stats.sumQuantity()?.doubleValue(for: HKUnit.count()) ?? 0
+                    daysOut.append(DailyStepCount(dayStart: stats.startDate, steps: steps))
+                }
+                continuation.resume(returning: daysOut.sorted { $0.dayStart < $1.dayStart })
+            }
+            self.store.execute(query)
+        }
+    }
+
+    private func fetchDailyExercise(days: Int) async throws -> [DailyExerciseMinutes] {
+        let exerciseType = HKQuantityType.quantityType(forIdentifier: .appleExerciseTime)!
+        let calendar = Calendar.current
+        let end = calendar.startOfDay(for: Date())
+        guard let start = calendar.date(byAdding: .day, value: -(days - 1), to: end) else { return [] }
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: Date(), options: .strictStartDate)
+
+        return try await withCheckedThrowingContinuation { continuation in
+            var interval = DateComponents()
+            interval.day = 1
+            let query = HKStatisticsCollectionQuery(
+                quantityType: exerciseType,
+                quantitySamplePredicate: predicate,
+                options: .cumulativeSum,
+                anchorDate: start,
+                intervalComponents: interval
+            )
+            query.initialResultsHandler = { _, collection, error in
+                if let error {
+                    continuation.resume(throwing: error)
+                    return
+                }
+                guard let collection else {
+                    continuation.resume(returning: [])
+                    return
+                }
+                var daysOut: [DailyExerciseMinutes] = []
+                collection.enumerateStatistics(from: start, to: Date()) { stats, _ in
+                    let minutes = stats.sumQuantity()?.doubleValue(for: .minute()) ?? 0
+                    daysOut.append(DailyExerciseMinutes(dayStart: stats.startDate, minutes: minutes))
+                }
+                continuation.resume(returning: daysOut.sorted { $0.dayStart < $1.dayStart })
+            }
+            self.store.execute(query)
+        }
+    }
+
+    private func fetchWatchDailyHRVMedians(days: Int) async throws -> [DailyHRV] {
+        let type = HKQuantityType.quantityType(forIdentifier: .heartRateVariabilitySDNN)!
+        let unit = HKUnit.secondUnit(with: .milli)
+        let grouped = try await watchDailyMedians(type: type, unit: unit, days: days, validRange: ReadinessV2Thresholds.hrvValidRange)
+        return grouped.map { DailyHRV(dayStart: $0.dayStart, ms: $0.value, asOf: $0.asOf) }
+    }
+
+    private func fetchWatchDailyRHRMedians(days: Int) async throws -> [DailyRestingHR] {
+        let type = HKQuantityType.quantityType(forIdentifier: .restingHeartRate)!
+        let unit = HKUnit.count().unitDivided(by: .minute())
+        let grouped = try await watchDailyMedians(type: type, unit: unit, days: days, validRange: ReadinessV2Thresholds.rhrValidRange)
+        return grouped.map { DailyRestingHR(dayStart: $0.dayStart, bpm: $0.value, asOf: $0.asOf) }
+    }
+
+    private func watchDailyMedians(
+        type: HKQuantityType,
+        unit: HKUnit,
+        days: Int,
+        validRange: ClosedRange<Double>
+    ) async throws -> [(dayStart: Date, value: Double, asOf: Date)] {
+        let calendar = Calendar.current
+        let end = Date()
+        guard let start = calendar.date(byAdding: .day, value: -(days - 1), to: calendar.startOfDay(for: end)) else {
+            return []
+        }
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
+        return try await withCheckedThrowingContinuation { continuation in
+            let query = HKSampleQuery(
+                sampleType: type,
+                predicate: predicate,
+                limit: HKObjectQueryNoLimit,
+                sortDescriptors: [NSSortDescriptor(key: HKSampleSortIdentifierEndDate, ascending: true)]
+            ) { _, samples, error in
+                if let error {
+                    continuation.resume(throwing: error)
+                    return
+                }
+                guard let quantities = samples as? [HKQuantitySample] else {
+                    continuation.resume(returning: [])
+                    return
+                }
+                var buckets: [Date: [(value: Double, asOf: Date)]] = [:]
+                for sample in quantities {
+                    guard Self.isAppleWatchAttributedSample(sample) else { continue }
+                    let value = sample.quantity.doubleValue(for: unit)
+                    guard value.isFinite, validRange.contains(value) else { continue }
+                    let day = calendar.startOfDay(for: sample.endDate)
+                    buckets[day, default: []].append((value, sample.endDate))
+                }
+                let daysOut = buckets.keys.sorted().compactMap { day -> (Date, Double, Date)? in
+                    guard let entries = buckets[day], let median = StatsMath.median(entries.map(\.value)) else {
+                        return nil
+                    }
+                    let asOf = entries.map(\.asOf).max() ?? day
+                    return (day, median, asOf)
+                }
+                continuation.resume(returning: daysOut)
+            }
+            self.store.execute(query)
+        }
+    }
+
+    private func fetchSleepNights(lookbackDays: Int) async throws -> [SleepNight] {
+        let sleepType = HKObjectType.categoryType(forIdentifier: .sleepAnalysis)!
+        let calendar = Calendar.current
+        let end = Date()
+        guard let start = calendar.date(byAdding: .day, value: -lookbackDays, to: end) else { return [] }
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
+        return try await withCheckedThrowingContinuation { continuation in
+            let query = HKSampleQuery(sampleType: sleepType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { _, samples, error in
+                if let error {
+                    continuation.resume(throwing: error)
+                    return
+                }
+                guard let cats = samples as? [HKCategorySample] else {
+                    continuation.resume(returning: [])
+                    return
+                }
+                let asleepIntervals = cats.compactMap { sample -> (start: Date, end: Date)? in
+                    guard Self.isAsleep(sample.value) else { return nil }
+                    return (sample.startDate, sample.endDate)
+                }
+                continuation.resume(returning: SleepIntervalMath.nights(from: asleepIntervals, now: end, calendar: calendar))
             }
             self.store.execute(query)
         }

@@ -79,7 +79,10 @@ struct Provider: AppIntentTimelineProvider {
         Entry(
             date: Date(),
             readiness: 82,
-            headline: L10n.string("readiness.solid"),
+            readinessText: "82",
+            headline: L10n.string("readiness.v2.tier.good"),
+            confidenceLabel: L10n.string("readiness.v2.confidence.high"),
+            hasReadinessScore: true,
             move: 0.72,
             exercise: 0.55,
             stand: 0.88,
@@ -102,7 +105,10 @@ struct Provider: AppIntentTimelineProvider {
         return Entry(
             date: Date(),
             readiness: snap.readiness,
-            headline: snap.headline.isEmpty ? L10n.string("widget.open_app") : snap.headline,
+            readinessText: snap.readinessText,
+            headline: resolvedHeadline(snap),
+            confidenceLabel: snap.confidenceKey.map { L10n.string($0) },
+            hasReadinessScore: snap.hasReadinessScore,
             move: snap.move,
             exercise: snap.exercise,
             stand: snap.stand,
@@ -119,12 +125,22 @@ struct Provider: AppIntentTimelineProvider {
             configuration: configuration
         )
     }
+
+    private func resolvedHeadline(_ snap: WidgetSharedSnapshot) -> String {
+        if !snap.hasReadinessScore, (snap.algorithmVersion ?? 1) >= 2 {
+            return snap.headline.isEmpty ? L10n.string("readiness.v2.confidence.unavailable") : snap.headline
+        }
+        return snap.headline.isEmpty ? L10n.string("widget.open_app") : snap.headline
+    }
 }
 
 struct Entry: TimelineEntry {
     let date: Date
     let readiness: Int
+    let readinessText: String
     let headline: String
+    let confidenceLabel: String?
+    let hasReadinessScore: Bool
     let move: Double
     let exercise: Double
     let stand: Double
@@ -199,20 +215,26 @@ struct PulseTrackWidgetEntryView: View {
             }
 
             if config.showReadiness {
-                Text("\(max(entry.readiness, 0))")
+                Text(entry.readinessText)
                     .font(.system(size: density.readinessSize, weight: .heavy, design: .rounded))
                     .foregroundStyle(.white)
                     .minimumScaleFactor(0.7)
                     .lineLimit(1)
             }
 
-            if config.showHeadline {
-                Text(entry.headline)
-                    .font(.system(size: density.headlineSize, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.88))
-                    .lineLimit(density.headlineLines)
-                    .minimumScaleFactor(0.8)
-            }
+                    if config.showHeadline {
+                        Text(entry.headline)
+                            .font(.system(size: density.headlineSize, weight: .semibold, design: .rounded))
+                            .foregroundStyle(.white.opacity(0.88))
+                            .lineLimit(density.headlineLines)
+                            .minimumScaleFactor(0.8)
+                        if let confidence = entry.confidenceLabel, !config.showReadiness {
+                            Text(confidence)
+                                .font(.system(size: 9, weight: .semibold, design: .rounded))
+                                .foregroundStyle(.white.opacity(0.65))
+                                .lineLimit(1)
+                        }
+                    }
 
             metricTilesGrid
 
@@ -241,12 +263,19 @@ struct PulseTrackWidgetEntryView: View {
                     WidgetBrandRow(isMedium: true)
 
                     if config.showReadiness {
-                        Text("\(max(entry.readiness, 0))")
+                        Text(entry.readinessText)
                             .font(.system(size: density.readinessSize, weight: .heavy, design: .rounded))
                             .foregroundStyle(.white)
                         Text(L10n.string("widget.readiness"))
                             .font(.system(size: density.captionSize, weight: .heavy, design: .rounded))
                             .foregroundStyle(.white.opacity(0.55))
+                        if let confidence = entry.confidenceLabel {
+                            Text(confidence)
+                                .font(.system(size: 9, weight: .semibold, design: .rounded))
+                                .foregroundStyle(.white.opacity(0.7))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                        }
                     }
 
                     leftMetricTiles

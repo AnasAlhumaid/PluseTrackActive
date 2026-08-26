@@ -41,10 +41,12 @@ struct PulseTrackLockScreenWidget: Widget {
 struct LockScreenEntry: TimelineEntry {
     let date: Date
     let readiness: Int
+    let readinessText: String
     let headline: String
     let todaySteps: Int
     let dailyStepGoal: Int
     let usesIPhoneMode: Bool
+    let hasReadinessScore: Bool
 
     var stepProgress: Double {
         guard dailyStepGoal > 0 else { return 0 }
@@ -54,7 +56,7 @@ struct LockScreenEntry: TimelineEntry {
 
 struct LockScreenProvider: TimelineProvider {
     func placeholder(in context: Context) -> LockScreenEntry {
-        LockScreenEntry(date: Date(), readiness: 82, headline: LockL10n.string("readiness.solid"), todaySteps: 8_432, dailyStepGoal: 10_000, usesIPhoneMode: true)
+        LockScreenEntry(date: Date(), readiness: 82, readinessText: "82", headline: LockL10n.string("readiness.v2.tier.good"), todaySteps: 8_432, dailyStepGoal: 10_000, usesIPhoneMode: true, hasReadinessScore: true)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (LockScreenEntry) -> Void) {
@@ -78,10 +80,12 @@ struct LockScreenProvider: TimelineProvider {
         return LockScreenEntry(
             date: Date(),
             readiness: snap.readiness,
+            readinessText: snap.readinessText,
             headline: headline,
             todaySteps: snap.todaySteps,
             dailyStepGoal: snap.dailyStepGoal,
-            usesIPhoneMode: snap.usesIPhoneMode
+            usesIPhoneMode: snap.usesIPhoneMode,
+            hasReadinessScore: snap.hasReadinessScore
         )
     }
 }
@@ -123,10 +127,10 @@ struct PulseTrackLockScreenWidgetView: View {
             }
             .gaugeStyle(.accessoryCircularCapacity)
         } else {
-            Gauge(value: Double(max(entry.readiness, 0)), in: 0...100) {
+            Gauge(value: Double(entry.hasReadinessScore ? max(entry.readiness, 0) : 0), in: 0...100) {
                 Text(LockL10n.string("lock_widget.ready"))
             } currentValueLabel: {
-                Text("\(max(entry.readiness, 0))")
+                Text(entry.readinessText)
                     .font(.system(.body, design: .rounded, weight: .heavy))
             }
             .gaugeStyle(.accessoryCircularCapacity)
@@ -140,7 +144,7 @@ struct PulseTrackLockScreenWidgetView: View {
                 Text(LockL10n.string("app.name"))
                     .font(.system(.headline, design: .rounded, weight: .heavy))
                 Spacer(minLength: 0)
-                Text("\(max(entry.readiness, 0))")
+                Text(entry.readinessText)
                     .font(.system(.headline, design: .rounded, weight: .heavy))
             }
             Text(
@@ -155,10 +159,14 @@ struct PulseTrackLockScreenWidgetView: View {
     }
 
     private var inlineLayout: some View {
-        Text(
-            entry.usesIPhoneMode
-                ? LockL10n.format("lock_widget.inline_steps", entry.todaySteps, entry.dailyStepGoal, max(entry.readiness, 0))
-                : LockL10n.format("lock_widget.inline", max(entry.readiness, 0), entry.todaySteps)
-        )
+        if entry.hasReadinessScore {
+            Text(
+                entry.usesIPhoneMode
+                    ? LockL10n.format("lock_widget.inline_steps", entry.todaySteps, entry.dailyStepGoal, max(entry.readiness, 0))
+                    : LockL10n.format("lock_widget.inline", max(entry.readiness, 0), entry.todaySteps)
+            )
+        } else {
+            Text(LockL10n.format("lock_widget.inline_unavailable", entry.todaySteps))
+        }
     }
 }

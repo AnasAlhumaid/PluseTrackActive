@@ -17,10 +17,12 @@ final class DashboardViewModel: ObservableObject {
     @Published private(set) var isLoading = true
     @Published private(set) var showNoSamplesHint = false
     @Published private(set) var loadWarning: String?
-    @Published private(set) var readinessScore: Int = 0
+    @Published private(set) var readinessScore: Int?
     @Published private(set) var readinessHeadline: String = "—"
     @Published private(set) var readinessDetail: String = ""
     @Published private(set) var readinessFactors: [ReadinessFactor] = []
+    @Published private(set) var readinessV2: ReadinessV2Result?
+    @Published private(set) var readinessConfidenceLabel: String = ""
     @Published private(set) var usesIPhoneExperience = false
     @Published private(set) var sleepRecoveryNote: String?
     @Published private(set) var dailyStepGoal: Int = StepGoalStore.dailyGoal
@@ -154,12 +156,18 @@ final class DashboardViewModel: ObservableObject {
         loadError = nil
     }
 
-    private func applyReadiness(_ result: ReadinessResult) {
+    private func applyReadiness(_ result: ReadinessV2Result) {
+        readinessV2 = result
         readinessScore = result.score
-        readinessHeadline = result.headline
-        readinessDetail = result.detail
-        readinessFactors = result.factors
-        usesIPhoneExperience = result.usesIPhoneMode
-        sleepRecoveryNote = result.sleepRecoveryNote
+        readinessHeadline = ReadinessPresentation.headline(result)
+        readinessDetail = ReadinessPresentation.detail(result)
+        readinessConfidenceLabel = ReadinessPresentation.confidenceLabel(result)
+        readinessFactors = []
+        usesIPhoneExperience = result.usesIPhoneMode || outputHeartIsUnreliable(heartRateAvailability)
+        sleepRecoveryNote = result.usesIPhoneMode ? analytics.sleep.map { ReadinessEngine.sleepRecoveryGuidance(sleep: $0) } : nil
+    }
+
+    private func outputHeartIsUnreliable(_ availability: HeartRateDataAvailability) -> Bool {
+        availability != .watchBacked
     }
 }
