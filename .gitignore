@@ -3,3 +3,17 @@ xcuserdata/
 *.xcuserstate
 DerivedData/
 *.hmap
+
+# Secrets, signing, and build products
+.env
+.env.*
+*.p8
+*.p12
+*.pem
+*.mobileprovision
+*.xcarchive
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+.swiftpm/
