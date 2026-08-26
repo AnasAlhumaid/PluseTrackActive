@@ -74,16 +74,22 @@ enum ReadinessEngineV2 {
             return String(format: "%.4f", value)
         }
         let day = ReadinessDayKey.string(from: evaluationDate, calendar: inputs.calendar)
+        let hrvDay = inputs.hrvSourceDay.map { ReadinessDayKey.string(from: $0, calendar: inputs.calendar) } ?? "na"
+        let rhrDay = inputs.rhrSourceDay.map { ReadinessDayKey.string(from: $0, calendar: inputs.calendar) } ?? "na"
         return [
             "v2",
             day,
             inputs.containsWatchHeartSamples ? "watch" : "iphone",
             "s=\(token(inputs.sleepHours))",
             "sb=\(token(inputs.sleepBaselineHours))",
+            "ss=\(token(inputs.sleepStart.map { $0.timeIntervalSince1970 }))",
+            "se=\(token(inputs.sleepEnd.map { $0.timeIntervalSince1970 }))",
             "h=\(token(inputs.hrvCurrentMs))",
             "hb=\(token(inputs.hrvBaselineMs))",
+            "hd=\(hrvDay)",
             "r=\(token(inputs.rhrCurrentBpm))",
             "rb=\(token(inputs.rhrBaselineBpm))",
+            "rd=\(rhrDay)",
             "la=\(token(inputs.acuteLoad))",
             "lb=\(token(inputs.baselineLoad))",
         ].joined(separator: "|")

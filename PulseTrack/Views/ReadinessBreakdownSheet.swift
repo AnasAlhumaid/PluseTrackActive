@@ -38,6 +38,7 @@ struct ReadinessBreakdownSheet: View {
             .background(SportyTheme.backgroundGradient.ignoresSafeArea())
             .navigationTitle(L10n.string("readiness.v2.breakdown.title"))
             .navigationBarTitleDisplayMode(.inline)
+            .accessibilityIdentifier("readiness.breakdown")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(L10n.string("explain.done")) { dismiss() }
@@ -122,6 +123,7 @@ struct ReadinessBreakdownSheet: View {
         .background(Color.white.opacity(0.05))
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("readiness.factor.\(factor.factorID.rawValue)")
         .accessibilityLabel("\(ReadinessPresentation.factorTitle(factor.factorID)), \(L10n.string(factor.explanationKey))")
     }
 

@@ -388,18 +388,20 @@ final class HealthKitActivityService: ActivityDataServicing {
 
     func fetchReadinessHistoryInputs() async throws -> ReadinessHistoryBundle {
         async let nights = fetchSleepNights(lookbackDays: 16)
-        async let hrv = fetchWatchDailyHRVMedians(days: 29)
+        async let hrv = fetchWatchHRVSamples(days: 29)
+        async let dailyHRVTask = fetchWatchDailyHRVMedians(days: 29)
         async let rhr = fetchWatchDailyRHRMedians(days: 29)
         async let steps = fetchDailySteps(days: 29)
         async let exercise = fetchDailyExercise(days: 29)
-        let (sleepNights, dailyHRV, dailyRHR, dailySteps, dailyExercise) = try await (nights, hrv, rhr, steps, exercise)
+        let (sleepNights, hrvSamples, dailyHRV, dailyRHR, dailySteps, dailyExercise) = try await (nights, hrv, dailyHRVTask, rhr, steps, exercise)
         return ReadinessHistoryBundle(
             sleepNights: sleepNights,
+            hrvSamples: hrvSamples,
             dailyHRV: dailyHRV,
             dailyRHR: dailyRHR,
             dailySteps: dailySteps,
             dailyExercise: dailyExercise,
-            containsWatchHeartSamples: !dailyHRV.isEmpty || !dailyRHR.isEmpty
+            containsWatchHeartSamples: !hrvSamples.isEmpty || !dailyRHR.isEmpty
         )
     }
 
@@ -472,6 +474,42 @@ final class HealthKitActivityService: ActivityDataServicing {
                     daysOut.append(DailyExerciseMinutes(dayStart: stats.startDate, minutes: minutes))
                 }
                 continuation.resume(returning: daysOut.sorted { $0.dayStart < $1.dayStart })
+            }
+            self.store.execute(query)
+        }
+    }
+
+    private func fetchWatchHRVSamples(days: Int) async throws -> [HRVSample] {
+        let type = HKQuantityType.quantityType(forIdentifier: .heartRateVariabilitySDNN)!
+        let unit = HKUnit.secondUnit(with: .milli)
+        let calendar = Calendar.current
+        let end = Date()
+        guard let start = calendar.date(byAdding: .day, value: -(days - 1), to: calendar.startOfDay(for: end)) else {
+            return []
+        }
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
+        return try await withCheckedThrowingContinuation { continuation in
+            let query = HKSampleQuery(
+                sampleType: type,
+                predicate: predicate,
+                limit: HKObjectQueryNoLimit,
+                sortDescriptors: [NSSortDescriptor(key: HKSampleSortIdentifierEndDate, ascending: true)]
+            ) { _, samples, error in
+                if let error {
+                    continuation.resume(throwing: error)
+                    return
+                }
+                guard let quantities = samples as? [HKQuantitySample] else {
+                    continuation.resume(returning: [])
+                    return
+                }
+                let values = quantities.compactMap { sample -> HRVSample? in
+                    guard Self.isAppleWatchAttributedSample(sample) else { return nil }
+                    let ms = sample.quantity.doubleValue(for: unit)
+                    guard ms.isFinite, ReadinessV2Thresholds.hrvValidRange.contains(ms) else { return nil }
+                    return HRVSample(date: sample.endDate, ms: ms)
+                }
+                continuation.resume(returning: values)
             }
             self.store.execute(query)
         }

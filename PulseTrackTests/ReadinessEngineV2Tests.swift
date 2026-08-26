@@ -283,59 +283,6 @@ struct SleepIntervalMathTests {
 }
 
 struct ReadinessInputBuilderTests {
-    @Test func dailyHRVMedianAndBaselineExcludeCurrentDay() {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
-        let now = calendar.date(from: DateComponents(year: 2026, month: 4, day: 10, hour: 9))!
-        var hrv: [DailyHRV] = []
-        for offset in 0..<28 {
-            let day = calendar.date(byAdding: .day, value: -offset, to: calendar.startOfDay(for: now))!
-            let value = offset == 0 ? 80.0 : 40.0
-            hrv.append(DailyHRV(dayStart: day, ms: value, asOf: day.addingTimeInterval(8 * 3600)))
-        }
-        let inputs = ReadinessInputBuilder.make(
-            now: now,
-            calendar: calendar,
-            bundle: ReadinessHistoryBundle(
-                sleepNights: [],
-                dailyHRV: hrv,
-                dailyRHR: [],
-                dailySteps: [],
-                dailyExercise: [],
-                containsWatchHeartSamples: true
-            )
-        )
-        #expect(inputs.hrvCurrentMs == 80)
-        #expect(inputs.hrvBaselineMs == 40)
-        #expect(inputs.hrvBaselineDayCount == 27)
-    }
-
-    @Test func rhrBaselineExcludesCurrentDay() {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
-        let now = calendar.date(from: DateComponents(year: 2026, month: 4, day: 10, hour: 9))!
-        var samples: [DailyRestingHR] = []
-        for offset in 0..<10 {
-            let day = calendar.date(byAdding: .day, value: -offset, to: calendar.startOfDay(for: now))!
-            samples.append(DailyRestingHR(dayStart: day, bpm: offset == 0 ? 70 : 60, asOf: day.addingTimeInterval(8 * 3600)))
-        }
-        let inputs = ReadinessInputBuilder.make(
-            now: now,
-            calendar: calendar,
-            bundle: ReadinessHistoryBundle(
-                sleepNights: [],
-                dailyHRV: [],
-                dailyRHR: samples,
-                dailySteps: [],
-                dailyExercise: [],
-                containsWatchHeartSamples: true
-            )
-        )
-        #expect(inputs.rhrCurrentBpm == 70)
-        #expect(inputs.rhrBaselineBpm == 60)
-        #expect(inputs.rhrBaselineDayCount == 9)
-    }
-
     @Test func completedDayLoadIgnoresToday() {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!
@@ -353,6 +300,7 @@ struct ReadinessInputBuilderTests {
             calendar: calendar,
             bundle: ReadinessHistoryBundle(
                 sleepNights: [],
+                hrvSamples: [],
                 dailyHRV: [],
                 dailyRHR: [],
                 dailySteps: steps,

@@ -64,6 +64,7 @@ enum MockReadinessData {
         let today = calendar.startOfDay(for: now)
         var sleepNights: [SleepNight] = []
         var hrv: [DailyHRV] = []
+        var hrvSamples: [HRVSample] = []
         var rhr: [DailyRestingHR] = []
         var steps: [DailyStepCount] = []
         var exercise: [DailyExerciseMinutes] = []
@@ -91,11 +92,15 @@ enum MockReadinessData {
                 let rhrValue: Double = offset == 0 ? 56 : 58
                 hrv.append(DailyHRV(dayStart: day, ms: hrvValue, asOf: min(asOf, now)))
                 rhr.append(DailyRestingHR(dayStart: day, bpm: rhrValue, asOf: min(asOf, now)))
+                if asOf <= now {
+                    hrvSamples.append(HRVSample(date: asOf, ms: hrvValue))
+                }
             }
         }
 
         return ReadinessHistoryBundle(
             sleepNights: sleepNights,
+            hrvSamples: hrvSamples,
             dailyHRV: hrv,
             dailyRHR: rhr,
             dailySteps: steps,

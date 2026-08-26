@@ -61,6 +61,7 @@ struct SleepNight: Equatable, Sendable {
 
 struct ReadinessHistoryBundle: Equatable, Sendable {
     var sleepNights: [SleepNight]
+    var hrvSamples: [HRVSample]
     var dailyHRV: [DailyHRV]
     var dailyRHR: [DailyRestingHR]
     var dailySteps: [DailyStepCount]
@@ -69,6 +70,7 @@ struct ReadinessHistoryBundle: Equatable, Sendable {
 
     static let empty = ReadinessHistoryBundle(
         sleepNights: [],
+        hrvSamples: [],
         dailyHRV: [],
         dailyRHR: [],
         dailySteps: [],
@@ -87,10 +89,12 @@ struct ReadinessV2Inputs: Equatable, Sendable {
     var sleepBaselineNightCount: Int
     var hrvCurrentMs: Double?
     var hrvCurrentAsOf: Date?
+    var hrvSourceDay: Date?
     var hrvBaselineMs: Double?
     var hrvBaselineDayCount: Int
     var rhrCurrentBpm: Double?
     var rhrCurrentAsOf: Date?
+    var rhrSourceDay: Date?
     var rhrBaselineBpm: Double?
     var rhrBaselineDayCount: Int
     var acuteLoad: Double?
@@ -112,10 +116,12 @@ struct ReadinessV2Inputs: Equatable, Sendable {
             sleepBaselineNightCount: 0,
             hrvCurrentMs: nil,
             hrvCurrentAsOf: nil,
+            hrvSourceDay: nil,
             hrvBaselineMs: nil,
             hrvBaselineDayCount: 0,
             rhrCurrentBpm: nil,
             rhrCurrentAsOf: nil,
+            rhrSourceDay: nil,
             rhrBaselineBpm: nil,
             rhrBaselineDayCount: 0,
             acuteLoad: nil,

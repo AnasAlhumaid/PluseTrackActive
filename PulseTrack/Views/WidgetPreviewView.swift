@@ -63,6 +63,7 @@ struct WidgetPreviewView: View {
             .padding(.bottom, 28)
         }
         .background(SportyTheme.backgroundGradient.ignoresSafeArea())
+        .accessibilityIdentifier("preview.screen")
         .navigationTitle(L10n.string("preview.title"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.ultraThinMaterial, for: .navigationBar)
@@ -215,6 +216,7 @@ struct WidgetPreviewView: View {
                     .foregroundStyle(SportyTheme.orangeBurst.opacity(0.9))
             }
         }
+        .accessibilityIdentifier(widgetSize.isMedium ? "preview.medium" : "preview.small")
     }
 
     @ViewBuilder

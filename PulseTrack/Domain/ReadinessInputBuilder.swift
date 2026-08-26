@@ -24,7 +24,13 @@ enum ReadinessInputBuilder {
         inputs.containsWatchHeartSamples = bundle.containsWatchHeartSamples
 
         applySleep(&inputs, nights: bundle.sleepNights, now: now)
-        applyHRV(&inputs, samples: bundle.dailyHRV, now: now, calendar: calendar)
+        applyHRV(
+            &inputs,
+            samples: bundle.hrvSamples,
+            nights: bundle.sleepNights,
+            now: now,
+            calendar: calendar
+        )
         applyRHR(&inputs, samples: bundle.dailyRHR, now: now, calendar: calendar)
         applyLoad(&inputs, steps: bundle.dailySteps, exercise: bundle.dailyExercise, now: now, calendar: calendar)
         return inputs
@@ -53,24 +59,37 @@ enum ReadinessInputBuilder {
 
     private static func applyHRV(
         _ inputs: inout ReadinessV2Inputs,
-        samples: [DailyHRV],
+        samples: [HRVSample],
+        nights: [SleepNight],
         now: Date,
         calendar: Calendar
     ) {
-        let valid = samples.filter { ReadinessV2Thresholds.hrvValidRange.contains($0.ms) && $0.ms.isFinite }
-        guard let current = valid
-            .filter({ now.timeIntervalSince($0.asOf) <= ReadinessV2Thresholds.hrvFreshness })
-            .max(by: { $0.asOf < $1.asOf })
-            ?? valid.max(by: { $0.asOf < $1.asOf })
-        else { return }
+        let currentSleep = SleepIntervalMath.currentNight(in: nights, now: now)
+        guard let window = ReadinessRecoveryWindow.current(sleep: currentSleep, now: now, calendar: calendar) else {
+            return
+        }
+        inputs.hrvSourceDay = window.sourceDay
+        if let selected = ReadinessRecoveryWindow.median(of: samples, in: window) {
+            inputs.hrvCurrentMs = selected.ms
+            inputs.hrvCurrentAsOf = selected.asOf
+        }
 
-        inputs.hrvCurrentMs = current.ms
-        inputs.hrvCurrentAsOf = current.asOf
-
-        let currentDay = calendar.startOfDay(for: current.dayStart)
-        let baselineValues = valid
-            .filter { calendar.startOfDay(for: $0.dayStart) != currentDay }
-            .map(\.ms)
+        let sourceDay = window.sourceDay
+        let evaluation = calendar.startOfDay(for: now)
+        let isolated = samples.filter { !window.contains($0.date) }
+        var baselineValues: [Double] = []
+        for offset in 0..<ReadinessRecoveryWindow.baselineLookbackDays {
+            guard let day = calendar.date(byAdding: .day, value: -offset, to: evaluation) else { continue }
+            if calendar.isDate(day, inSameDayAs: sourceDay) { continue }
+            guard let historical = ReadinessRecoveryWindow.historical(
+                wakeDay: day,
+                sleepNights: nights,
+                calendar: calendar
+            ) else { continue }
+            if let selected = ReadinessRecoveryWindow.median(of: isolated, in: historical) {
+                baselineValues.append(selected.ms)
+            }
+        }
         inputs.hrvBaselineDayCount = baselineValues.count
         inputs.hrvBaselineMs = StatsMath.median(baselineValues)
     }
@@ -83,19 +102,18 @@ enum ReadinessInputBuilder {
         now: Date,
         calendar: Calendar
     ) {
+        let evaluation = calendar.startOfDay(for: now)
         let valid = samples.filter { ReadinessV2Thresholds.rhrValidRange.contains($0.bpm) && $0.bpm.isFinite }
-        guard let current = valid
-            .filter({ now.timeIntervalSince($0.asOf) <= ReadinessV2Thresholds.rhrFreshness })
-            .max(by: { $0.asOf < $1.asOf })
-            ?? valid.max(by: { $0.asOf < $1.asOf })
-        else { return }
+        let completed = valid.filter { calendar.startOfDay(for: $0.dayStart) < evaluation }
+        guard let current = completed.max(by: { $0.dayStart < $1.dayStart }) else { return }
 
+        let sourceDay = calendar.startOfDay(for: current.dayStart)
         inputs.rhrCurrentBpm = current.bpm
         inputs.rhrCurrentAsOf = current.asOf
+        inputs.rhrSourceDay = sourceDay
 
-        let currentDay = calendar.startOfDay(for: current.dayStart)
-        let baselineValues = valid
-            .filter { calendar.startOfDay(for: $0.dayStart) != currentDay }
+        let baselineValues = completed
+            .filter { !calendar.isDate($0.dayStart, inSameDayAs: sourceDay) }
             .map(\.bpm)
         inputs.rhrBaselineDayCount = baselineValues.count
         inputs.rhrBaselineBpm = StatsMath.median(baselineValues)

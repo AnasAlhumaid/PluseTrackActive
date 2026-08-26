@@ -351,6 +351,7 @@ struct DashboardView: View {
                             .foregroundStyle(.white)
                             .minimumScaleFactor(0.7)
                             .lineLimit(1)
+                            .accessibilityIdentifier("readiness.score")
                         Text(L10n.string("dashboard.ready"))
                             .font(.system(size: 9, weight: .heavy, design: .rounded))
                             .foregroundStyle(SportyTheme.textSecondary)
@@ -381,6 +382,7 @@ struct DashboardView: View {
                     Text(L10n.string("readiness.v2.why"))
                         .font(.system(size: 11, weight: .heavy, design: .rounded))
                         .foregroundStyle(SportyTheme.neon)
+                        .accessibilityIdentifier("readiness.why")
                 }
                 Spacer(minLength: 0)
             }
@@ -391,6 +393,7 @@ struct DashboardView: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("readiness.card")
         .accessibilityLabel(
             ReadinessPresentation.accessibilityLabel(
                 score: viewModel.readinessScore,
