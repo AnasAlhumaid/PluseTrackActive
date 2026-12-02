@@ -16,6 +16,17 @@ struct AboutView: View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 20) {
                 hero
+                if CompanionConfiguration.current.isVisible {
+                    NavigationLink {
+                        WearableCompanionView()
+                    } label: {
+                        Label(L10n.string("companion.title"), systemImage: "applewatch.radiowaves.left.and.right")
+                            .foregroundStyle(SportyTheme.neon)
+                            .padding(14)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(cardBackground)
+                    }
+                }
                 infoSection(title: L10n.string("about.what.title"), body: L10n.string("about.what.body"))
                 infoSection(title: L10n.string("about.how.title"), body: L10n.string("about.how.body"))
                 infoSection(title: L10n.string("about.readiness.title"), body: L10n.string("about.readiness.body"))

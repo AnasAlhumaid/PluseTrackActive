@@ -22,6 +22,7 @@ struct DashboardRootView: View {
                 await ActivitySyncCoordinator.shared.setUIApplyHandler { output in
                     viewModel.apply(output)
                 }
+                await WearableCompanionStore.shared.refresh()
             }
     }
 }

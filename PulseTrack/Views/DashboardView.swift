@@ -30,6 +30,7 @@ private enum TrendTab: String, CaseIterable, Identifiable {
 
 struct DashboardView: View {
     @ObservedObject var viewModel: DashboardViewModel
+    @ObservedObject private var companion = WearableCompanionStore.shared
     @Environment(\.scenePhase) private var scenePhase
     /// Full-height layout for `ImageRenderer` export (no `ScrollView`).
     var forExport: Bool = false
@@ -70,14 +71,26 @@ struct DashboardView: View {
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     if !forExport {
-                        NavigationLink {
-                            AboutView()
-                        } label: {
-                            Image(systemName: "info.circle")
-                                .font(.system(size: 16, weight: .semibold))
-                                .foregroundStyle(SportyTheme.textSecondary)
+                        HStack(spacing: 14) {
+                            NavigationLink {
+                                AboutView()
+                            } label: {
+                                Image(systemName: "info.circle")
+                                    .font(.system(size: 16, weight: .semibold))
+                                    .foregroundStyle(SportyTheme.textSecondary)
+                            }
+                            .accessibilityLabel(L10n.string("about.title"))
+                            if CompanionConfiguration.current.isVisible {
+                                NavigationLink {
+                                    WearableCompanionView()
+                                } label: {
+                                    Image(systemName: "applewatch.radiowaves.left.and.right")
+                                        .foregroundStyle(SportyTheme.ice)
+                                }
+                                .accessibilityLabel(L10n.string("companion.title"))
+                                .accessibilityIdentifier("companion.open")
+                            }
                         }
-                        .accessibilityLabel(L10n.string("about.title"))
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
@@ -116,6 +129,7 @@ struct DashboardView: View {
         .onChange(of: scenePhase) { _, phase in
             guard !forExport, phase == .active else { return }
             Task { await viewModel.refreshIfStale() }
+            Task { await companion.refresh() }
         }
         .sheet(item: $explainTopic) { topic in
             if topic == .readiness {
@@ -135,6 +149,29 @@ struct DashboardView: View {
     private var exportDashboardContent: some View {
         VStack(alignment: .leading, spacing: compactSpacing) {
             header
+
+            if !forExport, companion.snapshot?.paired == true {
+                NavigationLink {
+                    WearableCompanionView()
+                } label: {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label(companion.snapshot?.device ?? L10n.string("companion.connected"), systemImage: "applewatch.radiowaves.left.and.right")
+                            .font(.subheadline).foregroundStyle(SportyTheme.neon)
+                        if let sample = companion.snapshot?.latestHeartRate {
+                            HStack {
+                                Text(L10n.format("companion.heart_rate", Int(sample.value.rounded()))).font(.title2.bold())
+                                Spacer()
+                                Text(sample.measuredAt, style: .relative).font(.caption)
+                            }.foregroundStyle(.white)
+                        } else {
+                            Text(L10n.string("companion.waiting_reading")).font(.caption).foregroundStyle(SportyTheme.textSecondary)
+                        }
+                        Text(L10n.string("companion.pilot")).font(.caption).foregroundStyle(SportyTheme.textSecondary)
+                    }
+                    .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 14))
+                }
+            }
 
             if viewModel.isLoading {
                 loadingCard

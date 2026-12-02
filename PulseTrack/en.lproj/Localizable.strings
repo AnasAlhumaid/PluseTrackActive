@@ -79,7 +79,7 @@
 "about.what.title" = "What is PulseTrack?";
 "about.what.body" = "PulseTrack reads your Activity, steps, sleep, and workouts from Apple Health and turns them into a morning readiness estimate, trends, and insights — all on your iPhone.";
 "about.how.title" = "How it works";
-"about.how.body" = "Grant access to Apple Health once. PulseTrack analyzes everything on your device. Nothing is uploaded to the cloud and the app works offline after data is loaded.";
+"about.how.body" = "Grant access to Apple Health once. PulseTrack analyzes Apple Health data on your device and works offline after it is loaded. The optional watch companion uses a separate cloud connection with your consent.";
 "about.readiness.title" = "Readiness score";
 "about.readiness.body" = "Readiness is a morning wellness estimate from last night’s sleep, your personal Watch-backed HRV and resting heart rate when those readings are fresh, and recent completed-day activity compared with your own history. It is not a medical score, diagnosis, or training prescription. Missing data is left out rather than guessed. Today’s steps, rings, and workouts stay visible on the dashboard but do not change today’s readiness. A separate data-confidence label shows how complete the inputs were.";
 "about.load.title" = "Training load (Weekly load)";
@@ -96,7 +96,7 @@
 "about.watch.title" = "Apple Watch";
 "about.watch.body" = "Steps work with iPhone motion or Apple Watch. Resting heart rate and HRV need Apple Watch (or a compatible sensor) for accurate readings.";
 "about.privacy.title" = "Privacy";
-"about.privacy.body" = "Your health data stays on your device. PulseTrack does not collect, sell, or transmit your personal information.";
+"about.privacy.body" = "Apple Health data stays on your device. If you opt into the experimental watch companion, its measurements are sent through PulseTrack’s Firebase service to your linked iPhone. You can disconnect and delete the cloud reading. We do not sell your data.";
 "about.disclaimer.title" = "Disclaimer";
 "about.disclaimer.body" = "PulseTrack is for general fitness and wellness only. Always consult a qualified health professional for medical decisions.";
 
@@ -353,3 +353,36 @@
 "readiness.v2.factor.load.status.above" = "Above usual";
 "readiness.v2.factor.load.status.unavailable" = "Unavailable";
 "readiness.v2.factor.load.percent_of_usual" = "%d%% of your usual activity";
+
+/* Optional Wear OS companion pilot */
+"companion.title" = "Connect another watch";
+"companion.pilot" = "Wear OS · Experimental";
+"companion.intro" = "Use PulseTrack Companion on a supported Wear OS watch to send measurements to your iPhone.";
+"companion.scope" = "The first pilot supports heart rate. Full sleep, HRV, workout and readiness integration is not available yet. Xiaomi and other watch systems need their own integration.";
+"companion.install.title" = "Install on your watch";
+"companion.install.body" = "Install PulseTrack Companion through Google Play on your Wear OS watch. When its store page is available, open it below and choose your watch if offered. Installation requires your confirmation. Galaxy Watch setup may still require an Android phone.";
+"companion.install.open" = "View companion in Google Play";
+"companion.install.testing" = "The companion is not published yet. This pilot uses a test installation on the watch.";
+"companion.pair.title" = "Link once";
+"companion.pair.body" = "After agreeing to cloud transfer, generate a code here and enter it in the watch app. Grant the watch access to heart rate and, optionally, background measurements.";
+"companion.sync.title" = "Measurements sync automatically";
+"companion.sync.body" = "Keep the watch connected to Wi-Fi or LTE if supported. New available measurements are sent in batches. Offline readings wait for a connection; background timing depends on the watch and iOS.";
+"companion.not_available" = "Watch connection is being prepared. Pairing will be enabled when the pilot service is ready.";
+"companion.privacy" = "This optional connection sends the watch model and heart-rate readings with their measurement times to PulseTrack’s cloud service on Google Firebase. Only this linked iPhone can read the session. The pilot keeps the latest reading and expires after 30 days. Disconnect deletes the server session and reading. Apple Health data is not uploaded.";
+"companion.consent" = "I agree to send my watch measurements to the cloud.";
+"companion.connect" = "Generate pairing code";
+"companion.connected" = "Watch linked";
+"companion.heart_rate" = "%d bpm";
+"companion.measurement_note" = "Last measured heart rate — not a resting heart rate. Pilot readings do not change your readiness score or Apple Health.";
+"companion.waiting_reading" = "Watch linked. Waiting for the first measurement.";
+"companion.code_expires" = "Code expires in ";
+"companion.code_expired" = "This code has expired.";
+"companion.new_code" = "Generate a new code";
+"companion.refresh" = "Check connection";
+"companion.disconnect" = "Disconnect and delete cloud reading";
+"companion.disconnect.confirm" = "Delete this connection and its cloud reading? The watch will no longer be able to upload to it.";
+"companion.error.configuration" = "The connection service is not ready yet.";
+"companion.error.response" = "The connection service returned an invalid response. Try again.";
+"companion.error.expired" = "This connection expired or was removed. Disconnect and generate a new code.";
+"companion.error.connection" = "Could not reach the connection service. Check your internet connection and try again.";
+"companion.error.storage" = "Could not securely save this connection on your iPhone. Try again.";

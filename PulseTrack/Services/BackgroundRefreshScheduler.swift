@@ -46,7 +46,9 @@ enum BackgroundRefreshScheduler {
         }
 
         let refresh = Task {
-            await ActivitySyncCoordinator.shared.requestRefresh(force: true)
+            _ = await ActivitySyncCoordinator.shared.requestRefresh(force: true)
+            guard !Task.isCancelled else { return }
+            await WearableCompanionStore.shared.refresh()
         }
 
         task.expirationHandler = {

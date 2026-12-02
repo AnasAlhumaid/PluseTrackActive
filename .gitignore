@@ -17,3 +17,13 @@ build/
 *.dSYM.zip
 *.dSYM
 .swiftpm/
+
+# Wear OS companion and Firebase pilot
+.gradle/
+local.properties
+node_modules/
+.firebase/
+*-debug.log
+wear-companion/wear/companion.properties
+/GoogleService-Info.plist
+/companion-cloud/.firebaserc

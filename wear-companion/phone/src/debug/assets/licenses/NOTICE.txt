@@ -1,0 +1,21 @@
+PulseTrack debug watch installer — third-party notices
+
+libadb-android-bc 3.2.0
+Source: https://github.com/osservatorionessuno/libadb-android-bc
+Pinned upstream tag commit: 05edcc2858f540309b8fc065006aa531850daaf3
+Fork maintained by Osservatorio Nessuno OdV.
+Original LibADB Android: Copyright 2021 Muntashir Al-Islam.
+ADB stream implementation: Copyright 2013 Cameron Gutman (BSD-3-Clause).
+We select the Apache-2.0 option of the library's dual Apache-2.0 / GPL-3.0-or-later
+license. Portions additionally use BSD-3-Clause and MIT; these texts and the
+upstream COPYING notice are included in this directory. The binary dependency is
+unmodified. Upstream warns that it has not undergone a security audit.
+
+Bouncy Castle Java 1.84
+Source: https://github.com/bcgit/bc-java/tree/r1rv84
+Copyright The Legion of the Bouncy Castle Inc. See BouncyCastle-LICENSE.txt.
+Used for the library's TLS/SPAKE2 operations and the ephemeral client certificate.
+No global TLS provider or certificate-trust policy is changed by PulseTrack.
+
+This installer is experimental, debug-only, and not included in release builds.
+There is no endorsement of PulseTrack by these projects.

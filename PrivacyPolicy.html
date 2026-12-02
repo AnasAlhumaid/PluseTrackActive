@@ -53,11 +53,11 @@
 <body>
     <div class="container">
         <h1>Privacy Policy for PulseTrack</h1>
-        <p class="date">Last Updated: August 26, 2026</p>
+        <p class="date">Last Updated: October 19, 2026</p>
 
         <p>PulseTrack ("we," "our," or "us") respects your privacy. This Privacy Policy explains how the PulseTrack iOS app handles data.</p>
 
-        <p>PulseTrack is designed as an <strong>offline-first</strong> app. PulseTrack does not collect, store, or transmit your personal or health information to any PulseTrack-operated server.</p>
+        <p>PulseTrack is <strong>offline-first</strong> for Apple Health data, which is processed on your device and is not uploaded by PulseTrack. An optional, experimental Wear OS companion connection uses a PulseTrack-operated service on Google Firebase to transfer watch measurements to your linked iPhone, only after explicit consent. Availability depends on the pilot service being enabled.</p>
 
         <h2>1. Information We Access</h2>
         <p>PulseTrack requests <strong>read-only</strong> access to specific health and fitness data through Apple's HealthKit API so it can show a Daily Readiness Score, charts, and widgets on your device. The data we request includes:</p>
@@ -86,17 +86,21 @@
 
         <h2>3. Data Storage (Offline-First)</h2>
         <ul>
-            <li><strong>No PulseTrack servers:</strong> We do not operate backend servers for this app.</li>
-            <li><strong>No PulseTrack account:</strong> You do not create an account or provide an email address to use the app.</li>
+            <li><strong>Apple Health stays local:</strong> The Apple Health dashboard does not require a PulseTrack server or account.</li>
+            <li><strong>Optional companion session:</strong> If you enable the Wear OS pilot, we store a random session identifier, hashed access credentials, the watch model, and the latest heart-rate measurement with its original time on Google Firebase. No name or email is required. These readings are not used for advertising, and the pilot does not change your Readiness score or Apple Health data.</li>
+            <li><strong>Consent and access:</strong> You approve cloud transfer on iPhone and on the watch before linking with a one-time code. The watch receives upload-only access and the linked iPhone receives read/delete access. Credentials are stored in iOS Keychain and Android Keystore. HTTPS protects data in transit.</li>
+            <li><strong>Companion retention and deletion:</strong> Only the latest reading is retained in the cloud. Sessions expire after 30 days and expired records are removed by a daily cleanup job. Disconnecting in PulseTrack deletes the session and latest reading immediately and revokes uploads. The watch temporarily queues up to 120 readings for offline transfer, discarding readings more than six days old when preparing uploads. Forgetting the local watch connection removes its queued readings and credentials; use the iPhone disconnect option to delete cloud data.</li>
+            <li><strong>Service operation:</strong> Firebase processes connection information needed to operate the service. We store hashed, short-lived hourly IP rate-limit identifiers to limit enrollment abuse. We do not log health payloads or access tokens. Google Cloud service logs may contain request metadata under the service's configured retention.</li>
             <li><strong>On-device summaries:</strong> PulseTrack saves brief daily summaries (for example total steps, exercise minutes, and readiness) in on-device <code>UserDefaults</code> for week-over-week comparisons (up to 28 days).</li>
             <li><strong>App Group:</strong> The same summaries needed by widgets are stored in the PulseTrack App Group (<code>group.AnasAlhumaid.PulseTrack</code>) on the device so widgets can display the last snapshot.</li>
-            <li><strong>Deleting the app:</strong> Removing PulseTrack from the device deletes the app’s local summaries and App Group snapshot.</li>
+            <li><strong>Deleting the app:</strong> Removing PulseTrack deletes its app-local summaries and App Group snapshot, but does not itself delete an optional cloud session. Disconnect before uninstalling, or the session will expire on its normal schedule. iOS may retain Keychain credentials after uninstalling.</li>
         </ul>
 
         <h2>4. Third-Party Sharing and Tracking</h2>
         <ul>
             <li><strong>No data selling:</strong> We do not sell, rent, or trade your personal or health data.</li>
             <li><strong>No analytics or ads:</strong> PulseTrack does not include third-party analytics SDKs, advertising frameworks, or tracking software.</li>
+            <li><strong>Optional cloud processing:</strong> Google Firebase / Google Cloud processes opted-in companion measurements to provide the watch-to-iPhone connection. This does not upload your Apple Health data. See <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>.</li>
         </ul>
 
         <h2>5. Apple HealthKit Integration</h2>
@@ -104,7 +108,7 @@
         <p>You can change or revoke PulseTrack’s Health access in the <strong>Settings</strong> app: <strong>Health</strong> → <strong>Data Access & Devices</strong> → <strong>PulseTrack</strong>.</p>
 
         <h2>6. Children's Privacy</h2>
-        <p>PulseTrack does not collect personal information from children under 13, because the app does not collect personal information on PulseTrack servers at all.</p>
+        <p>The optional cloud companion pilot is not intended for children under 13. We do not knowingly collect their personal information through this service. Contact us to request removal if a child has enabled it.</p>
 
         <h2>7. Changes to This Privacy Policy</h2>
         <p>We may update this policy. The "Last Updated" date will change when we do. Because we do not collect your contact information, we cannot notify you directly; please review this policy periodically.</p>
